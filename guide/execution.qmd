@@ -126,7 +126,7 @@ hist(data, main = paste0("n = ", n, ", mean = ", mu, ", sd = ", sigma), col = "t
 
 ## 3. Observable JS 連携
 
-Quarto は R/Python に加えて **Observable JS** (`ojs`) をネイティブサポートしています。ブラウザ上でインタラクティブな可視化が可能です。
+Quarto は R/Python に加えて **Observable JS** (`ojs`) をネイティブにサポートします。ブラウザ上でインタラクティブな図を表示します。
 
 ### テンプレート
 

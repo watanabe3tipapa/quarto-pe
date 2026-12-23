@@ -1,6 +1,6 @@
 ---
 title: "_quarto.yml テンプレート集"
-subtitle: "コピーして調整するだけで始められる設定の型"
+subtitle: "コピーして調整し、すぐ使う設定の型"
 description: "Quarto の _quarto.yml 設定テンプレートを集め、目的に合う型を選んで使います"
 ---
 

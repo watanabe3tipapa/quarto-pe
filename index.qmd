@@ -57,6 +57,7 @@ quarto-pe は、<strong>Quarto の <code>_quarto.yml</code> 記法</strong>と <
 
 <!-- バージョンは .github/workflows/static.yml の固定値に合わせます -->
 <p class="lp2-badges" aria-label="依存バージョンとCI状態">
+<img src="https://img.shields.io/badge/quarto--pe-v0.0.9-212529" alt="quarto-pe v0.0.9">
 <img src="https://img.shields.io/badge/Quarto-1.11.10-2780e3?logo=quarto&amp;logoColor=white" alt="Quarto 1.11.10">
 <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&amp;logoColor=white" alt="Python 3.12">
 <img src="https://github.com/watanabe3tipapa/quarto-pe/actions/workflows/static.yml/badge.svg" alt="Build and Deploy Quarto Site の状態">
@@ -181,7 +182,7 @@ $ quarto render
 </section>
 
 <footer class="lp2-footer">
-<p>quarto-pe · MIT License · <a href="guide/basics.html">基本のキ</a> · <a href="guide/yaml-templates.html">テンプレート集</a> · <a href="guide/reference/basics.html">詳細解説</a> · <a href="guide/notation.html">Notation</a> · <a href="https://github.com/watanabe3tipapa/quarto-pe">GitHub</a></p>
+<p>quarto-pe v0.0.9 · MIT License · <a href="guide/basics.html">基本のキ</a> · <a href="guide/yaml-templates.html">テンプレート集</a> · <a href="guide/reference/basics.html">詳細解説</a> · <a href="guide/notation.html">Notation</a> · <a href="https://github.com/watanabe3tipapa/quarto-pe">GitHub</a></p>
 </footer>
 
 </main>

@@ -12,7 +12,7 @@ description: "YAML 設定の基本と Quarto Markdown の記法を、初学者�
 
 ### 1. インストール
 - Quarto 本体（クロスプラットフォーム）をインストールします。
-  - Windows / Mac / Linux: https://quarto.org/download/ からインストーラをダウンロードして実行します
+  - Windows / Mac / Linux: https://quarto.org/download/ からインストーラーをダウンロードして実行します
 - エディタは VS Code または RStudio（R ユーザー向け）を選びます
 - R を使う場合は、`pandoc` は Quarto が同梱します。R パッケージは不要ですが、R Markdown から移行する場合は R パッケージ `quarto` をインストールします。
   ```r
@@ -99,7 +99,7 @@ plot(x)
 ```
 
 ### 7. テンプレートとプロジェクト設定
-- _quarto.yml をプロジェクトルートに置くとプロジェクト共通設定が可能。
+- `_quarto.yml` をプロジェクトルートに置くと、全ファイルへ共通設定を適用します。
 例:
 ```yaml
 project:

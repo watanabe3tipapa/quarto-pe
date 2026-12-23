@@ -4,6 +4,9 @@
 [![Last commit](https://img.shields.io/github/last-commit/watanabe3tipapa/quarto-pe/main.svg)](https://github.com/watanabe3tipapa/quarto-pe/commits/main)
 [![Maintenance](https://img.shields.io/badge/Maintenance-Active-brightgreen.svg)](https://github.com/watanabe3tipapa/quarto-pe)
 [![Changelog](https://img.shields.io/badge/Changelog-Keep%20a%20Changelog-green.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v0.0.9-212529)](CHANGELOG.md)
+[![Quarto](https://img.shields.io/badge/Quarto-1.11.10-2780e3?logo=quarto&logoColor=white)](https://quarto.org)
+[![Build and Deploy Quarto Site](https://github.com/watanabe3tipapa/quarto-pe/actions/workflows/static.yml/badge.svg)](https://github.com/watanabe3tipapa/quarto-pe/actions/workflows/static.yml)
 
 [日本語](README.md) | [English](README_en.md)
 
@@ -11,7 +14,7 @@
 
 This project collects **Quarto `_quarto.yml` notation** and **Quarto Markdown syntax** as a personal reference.
 
-Use the guides as a cheat sheet for Quarto project configuration — covering `project`, `format`, `defaults`, `book`, `website`, `filters`, `vars`, and practical examples.
+You can use the guides as a cheat sheet for Quarto project configuration: they cover `project`, `format`, `defaults`, `book`, `website`, `filters`, `vars`, and practical examples.
 
 ## Features
 
@@ -19,6 +22,7 @@ Use the guides as a cheat sheet for Quarto project configuration — covering `p
 - **Practical configuration examples** — you can copy templates for academic papers, blogs, and Reveal.js slides
 - **HTML output** — GitHub Actions builds the site and deploys it to GitHub Pages automatically
 - **Searchable navigation** — the sidebar and search take you to the right page quickly
+- **Advanced guide** — the Docker Sandboxes chapter shows you how to render with pinned versions without touching your host, with every command verified ([advanced](guide/advanced/docker-sandboxes.qmd))
 
 ## Contents
 
@@ -36,8 +40,12 @@ Use the guides as a cheat sheet for Quarto project configuration — covering `p
 | `examples/signin.qmd` | Sign-in form demo |
 | `_quarto.yml` | Main project configuration |
 | `themes/site.css` / `themes/lp.css` | Site-wide theme / LP-only theme (following quarto-plus) |
+| `assets/images/` | Image assets |
+| `.github/workflows/static.yml` | GitHub Actions workflow (Pages deployment) |
 
 ## Usage
+
+Install Quarto 1.11.10 first (CI pins the same version). Pages with code chunks also use R and Python.
 
 ```bash
 # Preview locally
@@ -49,11 +57,11 @@ quarto render
 # Output goes to ./_site/
 ```
 
-For the detailed `_quarto.yml` reference, read the [reference pages](guide/reference/basics.qmd).
+Read the [reference pages](guide/reference/basics.qmd) for every `_quarto.yml` key.
 
 ## License
 
-MIT License — see the [LICENSE](LICENSE) file for details.
+MIT License — see the [LICENSE](LICENSE) for details.
 
 ## Contact
 

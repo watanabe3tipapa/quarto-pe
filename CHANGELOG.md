@@ -7,6 +7,8 @@ and adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.0.9] - 2026-12-23
+
 ### Added
 
 - Initial project setup with Quarto website
@@ -43,5 +45,7 @@ and adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Correct `lang: jp` to `lang: ja`, `Github` to `GitHub`, and `Q markdown` to `Quarto Markdown`
 - Fix the broken `quarto_check.jpg` image link and remove the stale `CNAME` resource entry
+- Complete the typo and active-voice pass across the README and guide pages (including the long-vowel spelling of インストーラー)
 
-[Unreleased]: https://github.com/watanabe3tipapa/quarto-pe/compare/HEAD...HEAD
+[Unreleased]: https://github.com/watanabe3tipapa/quarto-pe/compare/v0.0.9...HEAD
+[0.0.9]: https://github.com/watanabe3tipapa/quarto-pe/releases/tag/v0.0.9

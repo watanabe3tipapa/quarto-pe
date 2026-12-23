@@ -196,7 +196,7 @@ Callout の入れ子には対応しません。PDF 出力でも同じ見た目�
 
 ::: {.callout-tip}
 ## ヒント
-`appearance: simple` や `collapse: true` などの追加オプションも指定可能です。
+`appearance: simple` や `collapse: true` などの追加オプションも指定します。
 :::
 
 ### Layout パネル
@@ -325,7 +325,7 @@ link-citations: true
 # .qmd の front matter（個別CSSで上書きする例）
 format:
   html:
-    css: custom-styles.css   # themes/site.css に追加される
+    css: custom-styles.css   # themes/site.css に追加します
   pdf:
     documentclass: article
     papersize: a4

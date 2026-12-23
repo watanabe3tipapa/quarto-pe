@@ -4,6 +4,9 @@
 [![Last commit](https://img.shields.io/github/last-commit/watanabe3tipapa/quarto-pe/main.svg)](https://github.com/watanabe3tipapa/quarto-pe/commits/main)
 [![Maintenance](https://img.shields.io/badge/Maintenance-Active-brightgreen.svg)](https://github.com/watanabe3tipapa/quarto-pe)
 [![Changelog](https://img.shields.io/badge/Changelog-Keep%20a%20Changelog-green.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v0.0.9-212529)](CHANGELOG.md)
+[![Quarto](https://img.shields.io/badge/Quarto-1.11.10-2780e3?logo=quarto&logoColor=white)](https://quarto.org)
+[![Build and Deploy Quarto Site](https://github.com/watanabe3tipapa/quarto-pe/actions/workflows/static.yml/badge.svg)](https://github.com/watanabe3tipapa/quarto-pe/actions/workflows/static.yml)
 
 [日本語](README.md) | [English](README_en.md)
 
@@ -19,6 +22,7 @@
 - **実践的な設定例** — 学術論文、Blog、Reveal.js スライドのテンプレートを用意します
 - **HTML 出力** — GitHub Actions が自動でビルドし、GitHub Pages へデプロイします
 - **検索付きナビゲーション** — サイドバーと検索で、目的のページへすぐ移動します
+- **応用編ガイド** — Docker Sandboxesで、ホストを汚さず固定バージョンのままレンダリングする手順を検証付きで解説します（[応用編](guide/advanced/docker-sandboxes.qmd)）
 
 ## コンテンツ一覧
 
@@ -36,8 +40,12 @@
 | `examples/signin.qmd` | サインインフォームデモ |
 | `_quarto.yml` | プロジェクトメイン設定 |
 | `themes/site.css` / `themes/lp.css` | サイト共通テーマ / LP専用テーマ（quarto-plus に倣います） |
+| `assets/images/` | 画像ファイル |
+| `.github/workflows/static.yml` | GitHub Actions ワークフロー（Pages公開） |
 
 ## 使い方
+
+事前に Quarto 1.11.10（CIと同じ固定版）をインストールします。コードチャンクを含むページでは R と Python も使います。
 
 ```bash
 # ローカルでプレビュー
@@ -49,11 +57,11 @@ quarto render
 # 出力先: ./_site/
 ```
 
-`_quarto.yml` の詳細リファレンスは [詳細解説](guide/reference/basics.qmd) を参照してください。
+`_quarto.yml` の全キーは [詳細解説](guide/reference/basics.qmd) で確認します。
 
 ## ライセンス
 
-MITライセンス — 詳細は [LICENSE](LICENSE) ファイルを参照してください。
+MITライセンス — 詳細は [LICENSE](LICENSE) を参照してください。
 
 ## 連絡先
 
