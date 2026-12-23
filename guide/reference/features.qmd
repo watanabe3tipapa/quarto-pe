@@ -1,0 +1,207 @@
+---
+title: "_quarto.yml 詳細解説：book・website・拡張"
+subtitle: "book / website 専用設定、フィルタ、変数、環境変数"
+description: "book と website の専用設定、フィルタと拡張機能、変数と条件付き設定を解説します"
+lang: ja
+---
+
+# _quarto.yml 詳細解説：book・website・拡張
+
+## 7. 書籍（book）プロジェクトの専用設定
+
+```yaml
+project:
+  type: book
+
+book:
+  # 書籍のメタデータ
+  title: "私の本"
+  subtitle: "サブタイトル"
+  author: "浦島太郎"
+  date: "2025-01-01"
+  version: "1.0.0"
+  isbn: "978-4-123456-78-9"
+  
+  # 章の順序（ファイル名）
+  chapters:
+    - index.qmd           # はじめに
+    - part: intro.qmd     # パートヘッダー
+    - 01-introduction.qmd
+    - 02-literature.qmd
+    - part: methods.qmd
+    - 03-methodology.qmd
+    - 04-results.qmd
+    - 05-discussion.qmd
+    - conclusion.qmd
+    - references.qmd
+    - appendix:
+        - app-a.qmd
+        - app-b.qmd
+  
+  # 目次の設定
+  toc: true
+  toc-depth: 2
+  toc-title: "目次"
+  
+  # 参照先（相互参照）
+  reference-location: margin  # margin / block / section
+  
+  # ブックタイプ
+  reader-mode: true
+  
+  # ダウンロード可能リソース
+  downloads: [pdf, epub]
+  
+  # Google Analytics
+  google-analytics: "G-XXXXXXXXXX"
+  
+  # 共有リンク
+  sharing:
+    x: true
+    facebook: true
+```
+
+---
+
+## 8. ウェブサイト/ブログ専用設定
+
+```yaml
+project:
+  type: website
+  
+website:
+  title: "私のウェブサイト"
+  subtitle: "サブタイトル"
+  description: "このウェブサイトについて"
+  site-url: "https://example.com"
+  
+  # ナマリゲーションメニュー
+  navbar:
+    title: "サイトタイトル"
+    background: primary
+    search: true
+    left:
+      - text: "ホーム"
+        href: index.qmd
+      - text: "ブログ"
+        href: blog/index.qmd
+      - text: "ページ"
+        menu:
+          - text: "概要"
+            href: about.qmd
+          - text: "お問い合わせ"
+            href: contact.qmd
+    right:
+      - icon: github
+        href: https://github.com/username
+      - icon: twitter
+        href: https://x.com/username
+        
+  # サイドバー
+  sidebar:
+    title: "ナビゲーション"
+    background: light
+    width: 250px
+    contents:
+      - text: "はじめに"
+        href: intro.qmd
+      - text: "チュートリアル"
+        contents:
+          - text: "Step 1"
+            href: tutorial1.qmd
+          - text: "Step 2"
+            href: tutorial2.qmd
+          
+  # フッター
+  footer: "© 202X 名前. All rights reserved."
+  
+  # ソーシャルカード（OG画像）
+  open-graph: true
+  twitter-card:
+    creator: "@username"
+    
+  # サイトマップ
+  sitemap: true
+  
+  # RSS
+  rss: "feed.xml"
+```
+
+---
+
+## 9. フィルタと拡張機能
+
+### 9.1 組み込みフィルター
+
+```yaml
+filters:
+  - adjustbox
+  - diagbox
+  - "quarto-diagrams"  # Mermaid 図
+```
+
+### 9.2 外部フィルター（Lua）
+
+```yaml
+filters:
+  - location: my-filter.lua
+  - https://raw.githubusercontent.com/user/repo/main/filter.lua
+```
+
+### 9.3 テーマ拡張
+
+```yaml
+format:
+  html:
+    theme: 
+      - custom.scss
+      - cosmo
+    css: styles.css
+```
+
+---
+
+## 10. 変数（Variables）
+
+YAML で定義した変数は、`.qmd` ファイル内で `{{ var_name }}` で参照可能。
+
+```yaml
+# _quarto.yml
+project:
+  type: website
+
+vars:
+  author: "浦島太郎"
+  email: "taro@example.com"
+  org: "XYZ大学"
+  year: 2025
+```
+
+```qmd
+---
+title: "研究論文"
+---
+
+著者: {{< var author >}}
+所属: {{< var org >}}
+メール: {{< var email >}}
+```
+
+---
+
+## 11. 環境変数と条件付き設定
+
+```yaml
+project:
+  type: website
+
+# 環境変数による条件分岐
+quartodoc:
+  output: |
+    #ifndef QUARTO_PROD
+    {html}
+    #endif
+```
+
+---
+

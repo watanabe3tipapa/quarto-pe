@@ -1,18 +1,7 @@
 ---
-title: "Content5"
-subtitle: "qmd テンプレート集 — 構造化と多形式連携"
-author: "watanabe3tipapa"
-date: last-modified
-description: |
-  Quarto qmd ファイルの相互参照・マルチフォーマット・Div/Callouts・文献管理・Front Matter 上書きのテンプレート集。
-lang: ja
-toc: true
-number-sections: true
-highlight-style: github
-code-fold: show
-execute:
-  echo: false
-  warning: false
+title: "構造化と多形式連携"
+subtitle: "qmd テンプレート集 — 相互参照・Callouts・文献管理"
+description: "相互参照・マルチフォーマット・Div / Callouts・文献管理の実践パターンを紹介します"
 ---
 
 # qmd テンプレート集 — 構造化と多形式連携
@@ -25,11 +14,11 @@ execute:
 
 ## 1. 相互参照テンプレート
 
-Quarto では図・表・数式・節に自動でIDを振り、相互参照できます。
+Quarto は図・表・数式・節に自動でIDを付けます。そのIDを使って相互参照します。
 
 ### テンプレート
 
-````qmd
+```qmd
 ---
 title: "相互参照デモ"
 format: html
@@ -41,12 +30,18 @@ number-sections: true
 @fig-plot に実験結果を示します。
 平均値は @tbl-stats の通りです。
 
-```{{r}}
+{verbatim}
+```{r}
 #| label: fig-plot
 #| fig-cap: "実験結果の分布"
 x <- rnorm(50)
 hist(x, main = "実験結果")
 ```
+
+| 統計量 | 値 |
+|--------|-----|
+| 平均   | `r mean(x)` |
+| 標準偏差 | `r sd(x)` |
 
 : 基本統計量 {#tbl-stats}
 
@@ -55,7 +50,8 @@ hist(x, main = "実験結果")
 ## 分析 {#sec-analysis}
 
 ここに分析内容を記述します。
-````
+```
+```
 
 ### 実行結果
 
@@ -68,7 +64,7 @@ x <- rnorm(100)
 hist(x, main = "正規分布 N(0,1)", col = "steelblue", breaks = 15)
 ```
 
-`@tbl-summary` から基本統計量を確認できます。
+`@tbl-summary` で基本統計量を確認します。
 
 | 統計量 | 値 |
 |--------|-----|
@@ -97,7 +93,7 @@ hist(x, main = "正規分布 N(0,1)", col = "steelblue", breaks = 15)
 
 ### テンプレート
 
-````qmd
+```qmd
 ---
 title: "マルチフォーマットレポート"
 format:
@@ -119,19 +115,20 @@ execute:
 
 # レポートタイトル
 
-このファイルは HTML・PDF・DOCX の3形式で出力されます。
+この設定では HTML・PDF・DOCX の3形式を出力します。
 
-```{{r}}
+{verbatim}
+```{r}
 #| fig-cap: "散布図"
 plot(mtcars$wt, mtcars$mpg,
      xlab = "Weight", ylab = "MPG",
      col = "steelblue", pch = 19)
 ```
-````
+```
 
 ### 形式ごとの条件分岐
 
-Quarto では `format:` キーの中で、出力先ごとにオプションを個別設定できます。
+Quarto では `format:` キーの中で、出力先ごとにオプションを個別に設定します。
 
 ```qmd
 ---
@@ -184,17 +181,17 @@ Quarto 独自のブロック要素を使って、リッチなレイアウトを�
 
 ::: {.callout-note}
 ## メモ
-Callout は `:::` で囲み、`{.callout-種類}` で種類を指定します。タイトルは `## タイトル` で追加できます。
+Callout は `:::` で囲み、`{.callout-種類}` で種類を指定します。タイトルは `## タイトル` で追加します。
 :::
 
 ::: {.callout-warning}
 ## 注意
-コードブロック内で二重波括弧（<code>{{r}}</code>）を使うと、Quarto の構文を実行せずに表示できます。
+コードブロック内で `{verbatim}` を使うと、Quarto の構文をそのまま表示します。
 :::
 
 ::: {.callout-important}
 ## 重要
-Callout は入れ子にできません。また、PDF 出力でもそのまま反映されます。
+Callout の入れ子には対応しません。PDF 出力でも同じ見た目を再現します。
 :::
 
 ::: {.callout-tip}
@@ -247,7 +244,7 @@ plot(mtcars$wt, mtcars$mpg, col = "tomato", pch = 19,
 
 ## 4. 文献管理 + 引用
 
-Quarto は BibTeX / CSL-JSON 形式の文献ファイルをサポートし、`@citekey` で本文中に引用を挿入できます。
+Quarto は BibTeX / CSL-JSON 形式の文献ファイルをサポートします。本文中で `@citekey` を使って引用を挿入します。
 
 ### テンプレート
 
@@ -262,11 +259,9 @@ format: html
 
 ## 導入
 
-Quarto は @quarto2024 で紹介されているように、
-再現可能なドキュメント生成が可能です。
+Quarto は再現可能なドキュメント生成をサポートします。
 
-また @wickham2019 の設計思想に基づいた
-ワークフローが推奨されています。
+@wickham2019 の設計思想に基づくワークフローを推奨します。
 
 ## 参考文献
 ```
@@ -313,24 +308,24 @@ link-citations: true
 
 | 目的 | `_quarto.yml` | `.qmd` Front Matter |
 |------|---------------|---------------------|
-| テーマ変更 | `theme: spacelab` | `theme: darkly` |
+| テーマ変更 | `css: themes/site.css` | `theme: darkly` |
 | 目次制御 | `toc: true` | `toc: false` |
 | コード表示 | `code-fold: true` | `code-fold: show`（初期表示） |
 | 実行制御 | `echo: true` | `echo: false / eval: false` |
-| 個別CSS | `css: styles.css` | `css: 別ファイル.css` |
+| 個別CSS | `css: themes/site.css` | `css: custom-styles.css` |
 | 言語切替 | `lang: ja` | `lang: en` |
 | PDF専用設定 | `documentclass: article` | `documentclass: report` |
 
 ### 実例：テーマ上書き
 
-`_quarto.yml` の `theme: [cosmo, theme.scss]` を、front matter で個別に上書きできます。
+テーマはサイト共通（`_quarto.yml` の `css: themes/site.css`）に寄せており、このページでも個別CSSは指定していません。個別CSSで上書きする場合は、front matter に次のように書くパターンもあります。
 
 ```yaml
 ---
-# content5.qmd の front matter
+# .qmd の front matter（個別CSSで上書きする例）
 format:
   html:
-    theme: spacelab   # _quarto.yml の theme を上書き
+    css: custom-styles.css   # themes/site.css に追加される
   pdf:
     documentclass: article
     papersize: a4
@@ -352,5 +347,5 @@ execute:
 
 ## 参考
 
-- [Content3](content3.html) — `_quarto.yml` テンプレート集
-- [Content4](content4.html) — コード実行・動的コンテンツのテンプレート集
+- [`_quarto.yml` テンプレート集](yaml-templates.html) — プロジェクト設定のテンプレート
+- [コード実行と動的コンテンツ](execution.html) — コード実行のテンプレート集

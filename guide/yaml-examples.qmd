@@ -1,21 +1,10 @@
 ---
-title: "Content2"
-subtitle: "実在サイトの YAML 事例"
-author: "watanabe3tipapa"
-date: last-modified
-description: |
-  実在サイト（watanabe3tipapa.github.io / next.watanabe3ti.com）で使われている _quarto.yml の事例を解説します。
-lang: ja
-toc: true
-number-sections: true
-highlight-style: github
-code-fold: show
-execute:
-  echo: false
-  warning: false
+title: "YAML 事例集"
+subtitle: "実在プロジェクトの設定から、書き方の型を学びます"
+description: "実在サイトの _quarto.yml を題材に、ウェブサイト設定の具体例を紹介します"
 ---
 
-# My Quarto Project
+# YAML 事例集
 
 YAMLの事例（watanabe3tipapa.github.io）
 
@@ -65,7 +54,7 @@ website:
     left: |
       <span class="faux-block">&#169; 2024 watanabe3tipapa CC BY-SA 4.0</span>
     center: |
-      <span class="faux-block"><a href="https://watanabe3tipapa.github.io/quarto-pe/content2.html/">View the tutorial for this template!</a></span>
+      <span class="faux-block"><a href="https://watanabe3tipapa.github.io/quarto-pe/guide/yaml-examples.html">View the tutorial for this template!</a></span>
     right: |
       <span class="faux-block"><a href="https://github.com/watanabe3tipapa/watanabe3tipapa.github.io/">View source on GitHub</a></span>
 

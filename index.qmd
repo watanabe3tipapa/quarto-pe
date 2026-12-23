@@ -1,194 +1,145 @@
 ---
 title: "quarto-pe"
-subtitle: "Quarto 設定・記法の体系化リファレンス"
-author: "watanabe3tipapa"
-date: last-modified
-description: |
-  Quarto の _quarto.yml 記法と Q markdown 構文を、リファレンス・テンプレート集・実例で整理したサイト。
 lang: ja
-toc: false
-number-sections: false
 format:
   html:
-    page-layout: full
+    toc: false
+    css: [themes/lp.css]
 ---
 
-:::{.hero}
+<header class="hero lp2-masthead">
+<div class="lp2-masthead__inner">
+<span class="lp2-brand">quarto-pe</span>
+<nav class="lp2-navlinks" aria-label="主要ナビゲーション">
+<a href="guide/basics.html">Basics</a>
+<a href="guide/yaml-templates.html">Templates</a>
+<a href="guide/execution.html">Execution</a>
+<a href="guide/structure.html">Structure</a>
+<a href="guide/reference/basics.html">Reference</a>
+<a href="guide/notation.html">Notation</a>
+</nav>
+<span class="lp2-tag">_quarto.yml · qmd · notation</span>
+</div>
+</header>
 
-# Quarto, 体系化。
+<main class="lp2">
 
-**`_quarto.yml` 記法と Q markdown 構文を、ひとつの場所にまとめたチートシート兼リファレンス。**
+<p class="lp2-eyebrow">QUARTO _QUARTO.YML &amp; QMD REFERENCE</p>
 
-YAML の全キー、実践テンプレート、実動サンプル、実サイトの事例を体系的に整理。1つのソースから HTML / PDF / スライドを生み出す Quarto の勘所を、コピペで使える形で集約しています。
+<h1>Quarto の設定と記法を、ひとつの備忘録に。</h1>
 
-<a class="cta cta-primary" href="reference.html">_quarto.yml リファレンスへ</a>
-<a class="cta" href="notation.html">Q markdown 記法へ</a>
-<a class="cta" href="content3.html">テンプレート集へ</a>
+<p class="lp2-lead">
+quarto-pe は、<strong>Quarto の <code>_quarto.yml</code> 記法</strong>と <strong>Quarto Markdown 構文</strong>に関する個人備忘録プロジェクトです。
+<code>project</code> / <code>format</code> / <code>defaults</code> / <code>book</code> / <code>website</code> / <code>filters</code> / <code>vars</code> など、Quarto プロジェクト設定のチートシート兼リファレンスとして使います。
+</p>
 
-:::
+<div class="lp2-cta">
+<a class="lp2-btn lp2-btn--primary" href="guide/basics.html">基本のキから読む →</a>
+<a class="lp2-btn lp2-btn--outline" href="guide/notation.html">記法ガイド（Notation）</a>
+</div>
 
-::: {.badge-nb .badge-nb-yellow}
-Quarto 1.3+
-:::
-::: {.badge-nb .badge-nb-blue}
-R / Python 対応
-:::
-::: {.badge-nb .badge-nb-lime}
-HTML / PDF / スライド
-:::
-::: {.badge-nb .badge-nb-pink}
-MIT License
-:::
+<ul class="lp2-proof">
+<li><code>_quarto.yml</code> 網羅的リファレンス</li>
+<li>HTML 出力</li>
+<li>GitHub Actions デプロイ</li>
+<li>検索付きナビゲーション</li>
+</ul>
 
----
+<div class="lp2-pipeline" aria-label="パイプライン">
+<span class="lp2-pipe-step">.qmd を編集</span>
+<span class="lp2-pipe-arrow">→</span>
+<span class="lp2-pipe-step">quarto render</span>
+<span class="lp2-pipe-arrow">→</span>
+<span class="lp2-pipe-step">HTML</span>
+<span class="lp2-pipe-arrow">→</span>
+<span class="lp2-pipe-step">_site/</span>
+<span class="lp2-pipe-arrow">→</span>
+<span class="lp2-pipe-step">GitHub Pages</span>
+</div>
 
-# このサイトについて
+<section class="lp2-section">
+<h2>なぜ、ひとつの備忘録にまとめるのか</h2>
+<p>Quarto の設定は、キーごとの意味と組み合わせを覚えないと、プロジェクトごとに試行錯誤を繰り返します。実例とテンプレートを一か所に揃えれば、コピーして調整するだけで、すぐプロジェクトを始めます。</p>
+<div class="lp2-callout">
+<strong>WHY</strong>
+<p><code>_quarto.yml</code> の正しい書き方を、プロジェクトごとに思い出す負担をなくします。</p>
+<strong>WHAT</strong>
+<p>基本設定からテンプレート集、コード実行・相互参照まで、実例付きで解説します。</p>
+<strong>HOW</strong>
+<p><code>quarto preview</code> / <code>quarto render</code> の一発で、HTML を <code>_site/</code> へ出力します。</p>
+</div>
+</section>
 
-Quarto は R・Python・Julia などでドキュメント・レポート・プレゼンを生成するオーサリングツールです。本サイトは、その設定ファイル `_quarto.yml` と Q markdown 構文を自分用の備忘録として体系化したものです。
+<section class="lp2-section">
+<h2>コンテンツ一覧</h2>
+<div class="lp2-cards">
+<article class="lp2-card">
+<p class="lp2-card__label">BASICS · YAML</p>
+<h3><a href="guide/basics.html">基本のキと初期設定</a></h3>
+<p>このウェブサイトで実際に使っている YAML（初期設定）を読み解きます。</p>
+</article>
+<article class="lp2-card">
+<p class="lp2-card__label">YAML EXAMPLES</p>
+<h3><a href="guide/yaml-examples.html">YAML の事例</a></h3>
+<p>実在プロジェクトの設定を題材に、YAML 事例集を紹介します。</p>
+</article>
+<article class="lp2-card">
+<p class="lp2-card__label">TEMPLATES</p>
+<h3><a href="guide/yaml-templates.html"><code>_quarto.yml</code> テンプレート集</a></h3>
+<p>website / book / blog / presentation / article の設定テンプレートをまとめています。</p>
+</article>
+<article class="lp2-card">
+<p class="lp2-card__label">EXECUTION</p>
+<h3><a href="guide/execution.html">コード実行と動的コンテンツ</a></h3>
+<p>コードチャンクで計算し、結果を自動で埋め込む qmd ならではのパターン集です。</p>
+</article>
+<article class="lp2-card">
+<p class="lp2-card__label">STRUCTURE</p>
+<h3><a href="guide/structure.html">構造化と多形式連携</a></h3>
+<p>相互参照・マルチフォーマット・Div / Callouts・文献管理の実践パターンを紹介します。</p>
+</article>
+<article class="lp2-card">
+<p class="lp2-card__label">REFERENCE</p>
+<h3><a href="guide/reference/basics.html"><code>_quarto.yml</code> 詳細解説</a></h3>
+<p>全キーをセクションごとに解説します。基礎・拡張機能・実践例の3ページで構成します。</p>
+</article>
+<article class="lp2-card">
+<p class="lp2-card__label">NOTATION · GUIDE</p>
+<h3><a href="guide/notation.html">Quarto Markdown 記法</a></h3>
+<p>インストールからプロジェクト作成、記法のリファレンスまでをまとめた入門ガイドです。</p>
+</article>
+</div>
+</section>
 
-- **リファレンス** — `_quarto.yml` の全キーを実例付きで解説
-- **テンプレート集** — 設定 / コード実行・動的コンテンツ / 構造化・多形式 の3本立て
-- **実例** — 本サイト自身の設定と実在サイトのYAML
+<section class="lp2-section">
+<h2>最短ルート</h2>
+<p>ローカルで試す方は、この4ステップから始めます。</p>
+<ol class="lp2-steps">
+<li><span class="lp2-step-num">1</span><div><h3>.qmd を編集する</h3><p><code>guide/basics.qmd</code> などの本文か、プロジェクト設定 <code>_quarto.yml</code> を編集します。</p></div></li>
+<li><span class="lp2-step-num">2</span><div><h3>プレビューする</h3><p><code>quarto preview</code> でブラウザ上の表示を確認します。</p></div></li>
+<li><span class="lp2-step-num">3</span><div><h3>レンダリングする</h3><p><code>quarto render</code> で全ファイルを <code>_site/</code> へ出力します。</p></div></li>
+<li><span class="lp2-step-num">4</span><div><h3>公開する</h3><p>GitHub Actions が <code>_site/</code> を GitHub Pages へ公開します。</p></div></li>
+</ol>
+<pre><code>$ quarto preview
+# ローカルでプレビュー
 
-::: {.callout-note}
-## 使い方
+$ quarto render
+# 全ファイルをレンダリング（出力先: ./_site/）</code></pre>
+</section>
 
-まず [リファレンス](reference.html) で基本構造を押さえ、[テンプレート集](content3.html) で自分に合う設定をコピペするのが最短ルートです。コード実行や動的コンテンツに興味があれば [content4](content4.html)、構造化・多形式出力は [content5](content5.html) をどうぞ。
-:::
+<section class="lp2-section">
+<h2>このサイトの読み方</h2>
+<p>「基本のキ → テンプレート集 → Notation」の順で読めば、全体像を掴めます。</p>
+<ol>
+<li><a href="guide/basics.html">基本のキと初期設定</a> — このサイトの初期設定を理解します</li>
+<li><a href="guide/yaml-templates.html">テンプレート集</a> — 目的に合う <code>_quarto.yml</code> の型を選んで使います</li>
+<li><a href="guide/notation.html">Notation</a> — Quarto Markdown の記法リファレンスを確認します</li>
+</ol>
+<p>サインインフォームのデモは <a href="examples/signin.html">examples/signin</a> に置いています。</p>
+</section>
 
----
+<footer class="lp2-footer">
+<p>quarto-pe · MIT License · <a href="guide/basics.html">基本のキ</a> · <a href="guide/yaml-templates.html">テンプレート集</a> · <a href="guide/reference/basics.html">詳細解説</a> · <a href="guide/notation.html">Notation</a> · <a href="https://github.com/watanabe3tipapa/quarto-pe">GitHub</a></p>
+</footer>
 
-# 読む順序ガイド
-
-:::: {.step-flow}
-::: {.step}
-<span class="step-num">STEP 1</span>
-## 初級: 全体像
-[_quarto.yml リファレンス](reference.html) の「基礎」と「project」で、プロジェクトの骨格を理解します。
-:::
-
-::: {.step}
-<span class="step-num">STEP 2</span>
-## 中級: 形式と書式
-[format](reference.html) と [Q markdown 記法](notation.html) で、出力形式ごとの制御と本文の書き方を学びます。
-:::
-
-::: {.step}
-<span class="step-num">STEP 3</span>
-## 実践: テンプレート適用
-[設定テンプレート](content3.html) から好みの構成を選び、[動的コンテンツ](content4.html)・[構造化・多形式](content5.html) で仕上げます。
-:::
-
-::: {.step}
-<span class="step-num">STEP 4</span>
-## 応用: 実例から学ぶ
-[実サイトのYAML事例](content2.html) と [本サイトの設定](content1.html) で、実運用の勘所を確認します。
-:::
-::::
-
----
-
-# コンテンツ一覧
-
-:::: {.grid}
-
-::: {.g-col-12 .g-col-md-6 .g-col-lg-4}
-::: {.content-card}
-<span class="card-label">リファレンス</span>
-### [_quarto.yml 記法](reference.html)
-`project` / `format` / `website` / `book` / `execute` / `vars` など全キーを体系化。実在キーと実コマンドだけを扱った正確な解説。
-:::
-:::
-
-::: {.g-col-12 .g-col-md-6 .g-col-lg-4}
-::: {.content-card}
-<span class="card-label">リファレンス</span>
-### [Q markdown 記法](notation.html)
-見出し・Div・Callout・相互参照・数式・変数まで、Quarto の本文構文を実サンプル付きで解説。
-:::
-:::
-
-::: {.g-col-12 .g-col-md-6 .g-col-lg-4}
-::: {.content-card}
-<span class="card-label">テンプレート集</span>
-### [設定テンプレート](content3.html)
-HTML / PDF / Word / Reveal.js / ブログ / 書籍など、`_quarto.yml` の15セクションのテンプレート。
-:::
-:::
-
-::: {.g-col-12 .g-col-md-6 .g-col-lg-4}
-::: {.content-card}
-<span class="card-label">テンプレート集</span>
-### [コード実行・動的コンテンツ](content4.html)
-R チャンク、パラメータ化レポート、Observable JS、インラインコードを実動で体験。
-:::
-:::
-
-::: {.g-col-12 .g-col-md-6 .g-col-lg-4}
-::: {.content-card}
-<span class="card-label">テンプレート集</span>
-### [構造化・多形式](content5.html)
-相互参照・Callout・レイアウト・文献管理・Front Matter 上書きの実践パターン。
-:::
-:::
-
-::: {.g-col-12 .g-col-md-6 .g-col-lg-4}
-::: {.content-card}
-<span class="card-label">事例</span>
-### [本サイトの設定](content1.html)
-このサイトで使っている `_quarto.yml` の実設定と、ビジュアルエディタ運用の紹介。
-:::
-:::
-
-::: {.g-col-12 .g-col-md-6 .g-col-lg-4}
-::: {.content-card}
-<span class="card-label">事例</span>
-### [実在サイトのYAML](content2.html)
-watanabe3tipapa.github.io と next.watanabe3ti.com の実 YAML を解体して解説。
-:::
-:::
-
-::::
----
-
-# 特徴
-
-- **体系化されたリファレンス** — 実在するキー・コマンドだけを公式仕様に基づいて解説（旧版の誤記は全面修正）
-- **実動サンプル** — コードチャンク・Observable JS・相互参照がその場で動く
-- **コピペで即利用** — テンプレート集から自分のプロジェクトに貼るだけ
-- **CI 自動公開** — GitHub Actions で `_site` をビルドし GitHub Pages に配信
-
----
-
-# クイックスタート
-
-::: {.panel-tabset}
-## プレビュー
-```bash
-# ローカルでライブプレビュー
-quarto preview
-```
-
-## レンダリング
-```bash
-# 全ファイルをレンダリング（出力先: _site/）
-quarto render
-```
-
-## 単一ファイル
-```bash
-# 指定ファイルだけをレンダリング
-quarto render reference.qmd
-```
-
-## 公開
-push するだけで GitHub Actions がビルドし、GitHub Pages へ自動デプロイされます。
-:::
-
----
-
-# 更新方針
-
-個人の備忘録として、Quarto の新機能や気づいた記法を随時追記します。誤りを見つけた場合は GitHub の Issue / PR でお知らせください。
-
-[GitHub リポジトリ](https://github.com/watanabe3tipapa/quarto-pe) | [License](LICENSE)
+</main>

@@ -1,18 +1,7 @@
 ---
-title: "Content3"
-subtitle: "_quarto.yml テンプレート集"
-author: "watanabe3tipapa"
-date: last-modified
-description: |
-  Quarto の _quarto.yml 設定テンプレート集（プロジェクト設定 / 出力形式 / サイト / ブログ / 書籍など）。
-lang: ja
-toc: true
-number-sections: true
-highlight-style: github
-code-fold: show
-execute:
-  echo: false
-  warning: false
+title: "_quarto.yml テンプレート集"
+subtitle: "コピーして調整するだけで始められる設定の型"
+description: "Quarto の _quarto.yml 設定テンプレートを集め、目的に合う型を選んで使います"
 ---
 
 # _quarto.yml テンプレート集
@@ -234,8 +223,8 @@ vars:
 ```qmd
 ---
 # .qmd 内
-著者: {{{< var author >}}}
-メール: {{{< var email >}}}
+著者: {{< var author >}}
+メール: {{< var email >}}
 ```
 
 ---

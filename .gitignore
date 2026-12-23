@@ -1,11 +1,14 @@
 .DS_Store
 /.quarto/
 *.user
+.Rproj.user/
 
-# Quarto output
-_site/
-docs/
-tmp/
+# Quarto build output and generated files
+/_site/
+/docs/
+**/*_cache/
+**/*_files/
+*.quarto_ipynb
 
 # Quarto temporary files
 *.log
@@ -15,17 +18,10 @@ tmp/
 *.out
 *.toc
 
-# Quarto / knitr caches & figure files
-_freeze/
-*_cache/
-*_files/
-*.quarto_ipynb
-
 # R specific
 .Rhistory
 .RData
 .Ruserdata
-.Rproj.user/
 
 # Editor files
 .vscode/
@@ -36,5 +32,7 @@ _freeze/
 # OS generated files
 Thumbs.db
 
-# Local overrides
 _quarto.local.yml
+tmp/
+
+**/*.quarto_ipynb

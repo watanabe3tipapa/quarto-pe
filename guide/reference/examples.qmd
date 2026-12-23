@@ -1,0 +1,198 @@
+---
+title: "_quarto.yml 詳細解説：実践例とデバッグ"
+subtitle: "論文・Blog・スライドの実践例と、設定の検証手順"
+description: "実践的な設定例と設定のデバッグ・検証手順を、ベストプラクティスとともに紹介します"
+lang: ja
+---
+
+# _quarto.yml 詳細解説：実践例とデバッグ
+
+## 12. 実践的な設定例
+
+### 12.1 学術論文（PDF + HTML 同時出力）
+
+```yaml
+title: "機械学習による天気予測"
+author:
+  - name: 浦島太郎
+    orcid: 0000-0000-0000-0000
+    affiliation: XYZ大学
+  - name: 此花姫子
+    affiliation: ABC大学
+    
+date: today
+bibliography: references.bib
+link-citations: true
+
+project:
+  type: article
+
+format:
+  html:
+    toc: true
+    number-sections: true
+    code-fold: true
+    citation-location: margin
+    
+  pdf:
+    documentclass: article
+    classoption: [journal, letter]
+    geometry: margin=1in
+    number-sections: true
+    header-includes: |
+      \usepackage{authblk}
+      \author{浦島太郎\thanks{XYZ大学}}
+      \author{此花姫子\thanks{ABC大学}}
+    keep-tex: true
+
+execute:
+  echo: false
+  warning: false
+  message: false
+```
+
+### 12.2 BLOG（Blog with Quarto）
+
+```yaml
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "データサイエンス日記"
+  description: "Python と R によるデータ分析メモ"
+  site-url: "https://datascience-blog.net"
+  
+  navbar:
+    background: dark
+    left:
+      - text: "ホーム"
+        href: index.qmd
+      - text: "記事"
+        href: blog/index.qmd
+      - text: "タグ"
+        menu:
+          - text: "Python"
+            href: tags/python.qmd
+          - text: "R"
+            href: tags/r.qmd
+    right:
+      - icon: github
+        href: https://github.com/username
+      - icon: rss
+        href: index.xml
+        
+  sidebar:
+    title: "最近の投稿"
+    contents: blog/*.qmd
+    limit: 5
+    
+  footer: "© 202X 名前. CC BY 4.0"
+  
+  rss: feed.xml
+  
+format:
+  html:
+    theme: [cosmo, darkly]
+    code-fold: true
+    highlight-style: github-dark
+    
+blog:
+  post-date-format: "yyyy年MM月dd日"
+  listing: blog/index.qmd
+  
+execute:
+  freeze: auto
+```
+
+### 12.3 スライド発表（Reveal.js）
+
+```yaml
+title: "研究発表タイトル"
+author: "浦島太郎"
+institute: "XYZ大学"
+date: "2025年1月15日"
+
+project:
+  type: presentation
+
+format:
+  revealjs:
+    theme: simple
+    transition: slide
+    background-transition: fade
+    slide-number: c/t
+    code-fold: true
+    code-link: true
+    embed-resources: true
+    output-file: presentation.html
+    
+    # ヘッダー/フッター
+    header: |
+      <div style="position: absolute; top: 10px; right: 10px; font-size: 20px;">
+        浦島太郎 - 2025
+      </div>
+      
+    # フォントサイズ調整
+    fontsize: 24pt
+    
+    # チャンクオプションのデフォルト
+execute:
+  echo: true
+  output: true
+```
+
+---
+
+## 13. 設定のデバッグと検証
+
+### 13.1 設定のプレビュー
+
+```bash
+# プロジェクト情報の表示
+quarto check project
+
+# 設定の検証
+quarto inspect _quarto.yml
+```
+
+### 13.2 設定ファイルのパス確認
+
+```bash
+# プロジェクトルートを確認
+quarto config
+```
+
+---
+
+## 14. Tips & Best Practices
+
+| ポイント | 説明 |
+|---------|------|
+| **ファイル名は `_quarto.yml`** | アンダースコア始まり。ダッシュ（`-`）ではない。 |
+| **インデントはスペース2つ** | YAML の惯例に従う。 |
+| **コメントアウト** | `#` でコメント可能 |
+| **環境ごとの設定** | `_quarto.local.yml` でローカル上書き（`.gitignore` に追加） |
+| **output-dir の除外** | `_site`, `_book` などは `.gitignore` に追加 |
+| **変数活用** | 繰り返し登場する author 名などは変数に切り出す |
+| **テーマの継承** | 複数のテーマを配列で指定するとカスケード適用 |
+
+---
+
+## 15. まとめ
+
+`_quarto.yml` は Quarto プロジェクトの **コアコンフィグレーション** です。
+
+| キー | 役割 |
+|------|------|
+| `project` | プロジェクトの種類、出力ディレクトリ、リソース |
+| `format` | 出力形式별（HTML、PDF、Word、Reveal.js）詳細設定 |
+| `defaults` | すべてのファイルに適用されるデフォルト値 |
+| `book` | 書籍専用の章構成、目次に 관한設定 |
+| `website` | ウェブサイト/ブログのナビゲーション、サイドバー |
+| `filters` | Lua フィルターの読み込み |
+| `vars` | ドキュメント内で使用する変数定義 |
+
+これらを組み合わせれば、**1つのソースから多様な出力**を効率的に生成します。
+
+---

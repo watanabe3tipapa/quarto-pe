@@ -1,0 +1,75 @@
+---
+title: "基本のキと初期設定"
+subtitle: "このサイトの設定を例に、YAML の基礎を解説します"
+description: "quarto-pe で使う初期設定を読み解き、Quarto プロジェクトの書き方を習得します"
+---
+
+# 基本のキと初期設定
+
+::: callout-note
+## 基本のキ
+:::
+
+**このウェブサイトで実際に使っている YAML（初期設定）を紹介します**
+
+------------------------------------------------------------------------
+
+### YAML in building this website
+
+``` yaml
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - guide/
+    - examples/
+
+website:
+  title: "quarto-pe"
+  site-url: https://watanabe3tipapa.github.io/quarto-pe/
+  navbar:
+    aria-label: Main navigation
+    background: dark
+    search: true
+    left:
+      - href: index.qmd
+        text: Home
+      - href: guide/notation.qmd
+        text: Notation
+      - href: examples/signin.qmd
+        text: Examples
+
+format:
+  html:
+    css: themes/site.css
+    include-in-header: themes/lp-head.html
+    toc: true
+    code-fold: true
+    code-tools: true
+
+execute:
+  echo: true
+  warning: false
+  error: false
+  cache: true
+
+freeze: false
+
+resources:
+  - .nojekyll
+
+editor: visual
+```
+
+------------------------------------------------------------------------
+
+コードブロックの表示／折りたたみも試してください。
+
+------------------------------------------------------------------------
+
+**`editor: visual` を YAML に追記すると、ビジュアルモードで編集します。**
+
+![編集画面](../assets/images/editing_screen.jpg){fig-alt="編集画面" fig-align="center"}
+
+------------------------------------------------------------------------

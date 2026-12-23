@@ -2,79 +2,84 @@ project:
   type: website
   output-dir: _site
   render:
-    - "*.qmd"
-    - "!drafts/"
-  resources:
-    - assets/
+    - index.qmd
+    - guide/
+    - examples/
 
 website:
   title: "quarto-pe"
-  description: "Quarto の _quarto.yml 記法と Q markdown 構文のリファレンス・チートシート"
-  site-url: "https://watanabe3tipapa.github.io/quarto-pe/"
-  image: assets/quarto_check.jpg
-  favicon: assets/quarto_check.jpg
+  site-url: https://watanabe3tipapa.github.io/quarto-pe/
+  description: "Quarto の _quarto.yml 記法と Quarto Markdown 構文の個人備忘録・リファレンス"
+  image: assets/images/quarto_check.jpg
+  favicon: assets/images/quarto_check.jpg
   open-graph: true
   page-navigation: true
+  repo-url: "https://github.com/watanabe3tipapa/quarto-pe"
+  repo-actions: [edit]
   navbar:
     aria-label: Main navigation
+    background: dark
     search: true
     left:
       - href: index.qmd
         text: Home
-      - text: リファレンス
-        menu:
-          - href: reference.qmd
-            text: "_quarto.yml 記法"
-          - href: notation.qmd
-            text: "Q markdown 記法"
-      - text: テンプレート集
-        menu:
-          - href: content3.qmd
-            text: 設定テンプレート
-          - href: content4.qmd
-            text: コード実行・動的コンテンツ
-          - href: content5.qmd
-            text: 構造化・多形式
-      - text: 事例
-        menu:
-          - href: content1.qmd
-            text: 本サイトの設定
-          - href: content2.qmd
-            text: 実在サイトのYAML
+      - href: guide/notation.qmd
+        text: Notation
+      - href: examples/signin.qmd
+        text: Examples
     right:
       - href: "https://github.com/watanabe3tipapa/quarto-pe"
         text: GitHub
         icon: github
+  sidebar:
+    title: "ガイド"
+    contents:
+      - section: "入門"
+        contents:
+          - href: guide/basics.qmd
+            text: "基本のキと初期設定"
+          - href: guide/notation.qmd
+            text: "Quarto Markdown 記法"
+      - section: "_quarto.yml"
+        contents:
+          - href: guide/yaml-examples.qmd
+            text: "YAML 事例集"
+          - href: guide/yaml-templates.qmd
+            text: "_quarto.yml テンプレート集"
+          - href: guide/reference/basics.qmd
+            text: "詳細解説：基礎・形式・設定キー"
+          - href: guide/reference/features.qmd
+            text: "詳細解説：book・website・拡張"
+          - href: guide/reference/examples.qmd
+            text: "詳細解説：実践例とデバッグ"
+      - section: "qmd テンプレート"
+        contents:
+          - href: guide/execution.qmd
+            text: "コード実行と動的コンテンツ"
+          - href: guide/structure.qmd
+            text: "構造化と多形式連携"
   page-footer:
-    left: "© 2026 watanabe3tipapa"
-    center: "Built with [Quarto](https://quarto.org/) — Neo-brutalism"
-  repo-url: "https://github.com/watanabe3tipapa/quarto-pe"
-  repo-actions: [edit]
+    right: "© watanabe3tipapa · quarto-pe"
 
 format:
   html:
-    theme:
-      - cosmo
-      - theme.scss
-    css: styles.css
+    css: themes/site.css
+    include-in-header: themes/lp-head.html
     toc: true
-    toc-depth: 3
+    number-sections: true
+    highlight-style: github
     code-fold: true
     code-tools: true
-    highlight-style: github
 
 execute:
   echo: true
   warning: false
   error: false
-  freeze: false
+  cache: true
 
-vars:
-  author: "watanabe3tipapa"
-  email: "toruwatanabe3ti@gmail.com"
-  org: "quarto-pe"
-  year: 2026
+freeze: false
 
-lang: ja
+resources:
+  - .nojekyll
 
 editor: visual

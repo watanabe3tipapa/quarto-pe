@@ -1,0 +1,291 @@
+---
+title: "_quarto.yml 詳細解説：基礎・形式・設定キー"
+subtitle: "プロジェクトの種類・format・project / defaults キー"
+description: "_quarto.yml の基礎構造と主要キーを、具体例とともに解説します"
+lang: ja
+---
+
+# _quarto.yml 詳細解説：基礎・形式・設定キー
+
+![Check](../../assets/images/quarto_check.jpg)
+
+Quarto Markdown の記法を見直し、書き続けます。特に `_quarto.yml` の記法について追記していきます。備忘録として `.qmd` ファイルもアップロードしています。
+
+---
+
+## 1. `_quarto.yml` とは？
+
+`_quarto.yml` は、Quarto プロジェクトの**ルートディレクトリ**に配置する **YAML 設定ファイル**です。
+
+```
+my-project/
+├── _quarto.yml          ← プロジェクト全体の設定
+├── index.qmd
+├── chapter1.qmd
+└── references.bib
+```
+
+`_quarto.yml` で、以下の項目をまとめて設定します：
+
+- プロジェクトの種類（article、book、website、blog、presentation）
+- 出力形式（HTML、PDF、Word、EPUB、revealjs）
+- テーマやスタイル
+- メタデータ（タイトル、著者、日付、ISBN 等）
+- ビルド動作
+- フィルターや拡張機能
+
+---
+
+## 2. 基本的な構造
+
+```yaml
+# ============================================
+# プロジェクト全体のメタデータ
+# ============================================
+project:
+  type: website          # プロジェクトの種類
+  output-dir: _site      # 出力ディレクトリ
+
+# ドキュメントのデフォルト設定
+defaults:
+  format:
+    html:
+      theme: default
+      toc: true
+
+# グローバルな YAML front matter（全ファイルに適用）
+title: "My Project"
+author: "watanabe3tipapa"
+date: today
+
+# 出力形式の詳細設定
+format:
+  html:
+    code-fold: true
+    toc: true
+  pdf:
+    documentclass: article
+```
+
+---
+
+## 3. プロジェクト種類（`project.type`）
+
+| 種類 | 説明 | デフォルト出力ディレクトリ |
+|------|------|--------------------------|
+| `website` | 静的なウェブサイト | `_site` |
+| `book` | 書籍（複数章） | `_book` |
+| `blog` | ブログ | `_site` |
+| `presentation` | スライドショー | `_slides` |
+| `article` | 单一の記事/論文 | ファイルと同じ階層 |
+
+```yaml
+project:
+  type: book
+  output-dir: _book
+```
+
+---
+
+## 4. 出力形式設定（`format`）
+
+### 4.1 単一形式
+
+```yaml
+format:
+  html:
+    toc: true
+    code-fold: true
+    theme: [cosmo, bootstrap]
+```
+
+### 4.2 複数形式（同時出力）
+
+```yaml
+format:
+  html:
+    toc: true
+  pdf:
+    documentclass: report
+    geometry: margin=1in
+  docx:
+    reference-doc: template.docx
+```
+
+### 4.3 よく使うオプション一覧
+
+#### HTML 出力
+
+```yaml
+format:
+  html:
+    # 目次
+    toc: true                    # 目次の表示
+    toc-title: "Table of Contents"
+    toc-depth: 3                 # 目次の深さ
+    
+    # コード
+    code-fold: true              # コードブロックの折りたたみ
+    code-link: true              # コードへのディープリンク
+    highlight-style: github      # ハイライトテーマ
+    
+    # テーマ
+    theme: [cosmo, bootstrap]    # メインテーマ + ブートstrap
+    
+    # 数学
+    mathjax: auto
+    katex: auto
+    
+    # SEO / メタ
+    lang: ja
+    meta:
+      description: "説明文"
+      og:image: "social-card.png"
+    
+    # ナビゲーション
+    navbar:
+      background: primary
+      left:
+        - text: "Home"
+          href: index.qmd
+        - text: "About"
+          href: about.qmd
+```
+
+#### PDF 出力
+
+```yaml
+format:
+  pdf:
+    # ドキュメントクラス
+    documentclass: article        # article, report, book, memoir
+    classoption: [draft, oneside]
+    
+    # 余白
+    geometry:
+      - margin=1in
+      - top=1.5in
+    
+    # フォント
+    mainfont: "Noto Serif CJK JP"
+    sansfont: "Noto Sans CJK JP"
+    monofont: "Source Han Code JP"
+    fontsize: 11pt
+    
+    # ヘッダー/フッター
+    header-includes: |
+      \usepackage{fancyhdr}
+      \pagestyle{fancy}
+    
+    # 図表
+    fig-align: center
+    tbl-cap-location: top
+    
+    # 番号付け
+    number-sections: true
+    sec-number-depth: 2
+```
+
+#### Word 出力
+
+```yaml
+format:
+  docx:
+    reference-doc: my-template.docx  # Word テンプレート
+    toc: true
+    toc-depth: 2
+```
+
+#### Reveal.js スライド
+
+```yaml
+format:
+  revealjs:
+    theme: simple                  # テーマ
+    transition: slide              #  TRANSITION 効果
+    slide-number: true
+    code-fold: true
+    embed-resources: true          # 単一HTMLファイルに埋め込み
+    header-includes: |
+      <style>
+      .reveal { font-size: 24px; }
+      </style>
+```
+
+---
+
+## 5. `project` キー（プロジェクト全体設定）
+
+```yaml
+project:
+  # プロジェクトの種類（必須）
+  type: website
+  
+  # 出力ディレクトリ
+  output-dir: _site
+  
+  # .render 実行時に自動実行
+  render:
+    - "*.qmd"           # 全ての .qmd
+    - "!.draft.qmd"    # 除外ファイル
+  
+  #  recursos（リソース） の処理
+  resources:
+    - "images/*"
+    - "data/*.csv"
+    - "style.css"
+  
+  # ファイルの関連付け（ナレッジパネル）
+  execute:
+    timeout: 30         # コード実行のタイムアウト（秒）
+    
+  # 事前/事後スクリプト
+  pre-render: script-pre.R
+  post-render: script-post.R
+```
+
+---
+
+## 6. `defaults` キー（デフォルト設定）
+
+各ファイルの設定で、`defaults` のデフォルト値を上書きします。
+
+```yaml
+defaults:
+  # 全ての出力形式に適用
+  output-extensions: [html, pdf]
+  
+  # format ごとにデフォルト指定
+  format:
+    html:
+      theme: flatly
+      toc: true
+      code-fold: true
+      
+    pdf:
+      documentclass: article
+      number-sections: true
+      
+  # チャンクのデフォルトオプション
+  execute:
+    echo: true
+    warning: false
+    fig-width: 6
+    fig-height: 4
+```
+
+### ファイル単位での上書き
+
+個別の `.qmd` ファイルでデフォルトをオーバーライド可能：
+
+```yaml
+---
+# index.qmd での上書き
+format:
+  html:
+    theme: darkly    # デフォルトの flatly を上書き
+---
+```
+
+---
+
