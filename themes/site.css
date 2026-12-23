@@ -116,16 +116,36 @@ body {
   /* グリッドアイテムの min-width: auto は min-content（横長SVG等）を下限として
      列幅を超えて溢れるため、縮小できるようにする */
   min-width: 0;
-  max-width: 980px;
+  /* Quarto のグリッド（body-content トラック）内に収める。
+     980px 固定だとトラック上限（約800px）を超えて目次カラム側へはみ出す */
+  width: 100%;
+  max-width: 100%;
   padding: 0 clamp(16px, 3vw, 28px);
 }
 
-/* 狭い画面では本文カラム（最大980px）がビューポート幅を超えて横溢れするため、
-   グリッド領域幅に合わせて縮小する（広い画面ではカラムを広く保つ） */
-@media (max-width: 1240px) {
-  #quarto-document-content {
-    width: 100%;
+/* ==== 目次（TOC）と本文の間隔 ====
+   floating サイドバー時の既定グリッドでは目次カラムが
+   minmax(50px, 150px) と狭く、本文トラックも広いため、
+   目次が本文に食い込んで見える。992px以上（目次が表示される幅）で
+   floating 用テンプレートを維持したまま、本文を少し狭め、
+   目次カラムを 150px〜220px に広げる。LP（hero を持つページ）は対象外。 */
+@media (min-width: 992px) {
+  body.floating:not(:has(#quarto-document-content .hero)) .page-columns {
+    grid-template-columns:
+      [screen-start] 1.5em [screen-start-inset] 5fr
+      [page-start] minmax(25px, 50px) [page-start-inset] minmax(50px, 150px)
+      [body-start-outset] minmax(25px, 50px) [body-start] 1.5em
+      [body-content-start] minmax(420px, calc(760px - 3em)) [body-content-end]
+      1.5em [body-end] minmax(25px, 50px)
+      [body-end-outset] minmax(150px, 220px) [page-end-inset] minmax(25px, 50px)
+      [page-end] 5fr [screen-end-inset] 1.5em [screen-end];
   }
+}
+
+/* 目次は sticky で本文の上に重なるため、不透明な背景で分離する */
+#TOC {
+  background-color: rgba(255, 255, 255, 0.94);
+  z-index: 20;
 }
 
 /* ==== タイトルブロック ==== */
