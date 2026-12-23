@@ -11,14 +11,12 @@ format:
 <div class="lp2-masthead__inner">
 <span class="lp2-brand">quarto-pe</span>
 <nav class="lp2-navlinks" aria-label="主要ナビゲーション">
-<a href="guide/basics.html">Basics</a>
-<a href="guide/yaml-templates.html">Templates</a>
-<a href="guide/execution.html">Execution</a>
-<a href="guide/structure.html">Structure</a>
-<a href="guide/reference/basics.html">Reference</a>
+<a href="guide/basics.html">ガイド</a>
+<a href="guide/yaml-templates.html">テンプレート</a>
+<a href="guide/reference/basics.html">リファレンス</a>
 <a href="guide/notation.html">Notation</a>
 </nav>
-<span class="lp2-tag">_quarto.yml · qmd · notation</span>
+<span class="lp2-tag">qmd · _quarto.yml · HTML</span>
 </div>
 </header>
 
@@ -35,7 +33,7 @@ quarto-pe は、<strong>Quarto の <code>_quarto.yml</code> 記法</strong>と <
 
 <div class="lp2-cta">
 <a class="lp2-btn lp2-btn--primary" href="guide/basics.html">基本のキから読む →</a>
-<a class="lp2-btn lp2-btn--outline" href="guide/notation.html">記法ガイド（Notation）</a>
+<a class="lp2-btn lp2-btn--outline" href="guide/yaml-templates.html">テンプレート集</a>
 </div>
 
 <ul class="lp2-proof">
@@ -71,42 +69,37 @@ quarto-pe は、<strong>Quarto の <code>_quarto.yml</code> 記法</strong>と <
 </section>
 
 <section class="lp2-section">
-<h2>コンテンツ一覧</h2>
+<h2>できること</h2>
 <div class="lp2-cards">
 <article class="lp2-card">
-<p class="lp2-card__label">BASICS · YAML</p>
-<h3><a href="guide/basics.html">基本のキと初期設定</a></h3>
-<p>このウェブサイトで実際に使っている YAML（初期設定）を読み解きます。</p>
-</article>
-<article class="lp2-card">
-<p class="lp2-card__label">YAML EXAMPLES</p>
-<h3><a href="guide/yaml-examples.html">YAML の事例</a></h3>
-<p>実在プロジェクトの設定を題材に、YAML 事例集を紹介します。</p>
+<p class="lp2-card__label">WRITE CONFIG</p>
+<h3><a href="guide/basics.html">設定を書く</a></h3>
+<p>このウェブサイトで実際に使っている YAML（初期設定）を読み解き、プロジェクトの土台を組み立てます。</p>
 </article>
 <article class="lp2-card">
 <p class="lp2-card__label">TEMPLATES</p>
-<h3><a href="guide/yaml-templates.html"><code>_quarto.yml</code> テンプレート集</a></h3>
-<p>website / book / blog / presentation / article の設定テンプレートをまとめています。</p>
+<h3><a href="guide/yaml-templates.html">型を選んでコピーする</a></h3>
+<p>website / book / blog / presentation / article の <code>_quarto.yml</code> テンプレートから、目的に合う型を選びます。</p>
 </article>
 <article class="lp2-card">
-<p class="lp2-card__label">EXECUTION</p>
-<h3><a href="guide/execution.html">コード実行と動的コンテンツ</a></h3>
-<p>コードチャンクで計算し、結果を自動で埋め込む qmd ならではのパターン集です。</p>
+<p class="lp2-card__label">EXECUTE</p>
+<h3><a href="guide/execution.html">計算して埋め込む</a></h3>
+<p>コードチャンクで計算し、結果を自動で埋め込む qmd ならではのパターンを紹介します。</p>
 </article>
 <article class="lp2-card">
 <p class="lp2-card__label">STRUCTURE</p>
-<h3><a href="guide/structure.html">構造化と多形式連携</a></h3>
-<p>相互参照・マルチフォーマット・Div / Callouts・文献管理の実践パターンを紹介します。</p>
+<h3><a href="guide/structure.html">構造化する</a></h3>
+<p>相互参照・マルチフォーマット・Div / Callouts・文献管理の実践パターンを解説します。</p>
 </article>
 <article class="lp2-card">
 <p class="lp2-card__label">REFERENCE</p>
-<h3><a href="guide/reference/basics.html"><code>_quarto.yml</code> 詳細解説</a></h3>
-<p>全キーをセクションごとに解説します。基礎・拡張機能・実践例の3ページで構成します。</p>
+<h3><a href="guide/reference/basics.html">全キーを引く</a></h3>
+<p><code>_quarto.yml</code> の全キーをセクションごとに解説します。基礎・拡張機能・実践例の3ページで構成します。</p>
 </article>
 <article class="lp2-card">
-<p class="lp2-card__label">NOTATION · GUIDE</p>
-<h3><a href="guide/notation.html">Quarto Markdown 記法</a></h3>
-<p>インストールからプロジェクト作成、記法のリファレンスまでをまとめた入門ガイドです。</p>
+<p class="lp2-card__label">PUBLISH</p>
+<h3>公開する</h3>
+<p>GitHub Actions が <code>_site/</code> を GitHub Pages へ公開します。</p>
 </article>
 </div>
 </section>
@@ -128,6 +121,43 @@ $ quarto render
 </section>
 
 <section class="lp2-section">
+<h2>プレビューで試す</h2>
+<div class="lp2-panel">
+<p>環境構築が済んだら、まずプレビューで表示を確認します。下のボタンから各ガイドを開き、サイドバーと検索で目的の節を探してください。表示の崩れやリンク切れがあれば、該当ページの節を直して再レンダリングします。</p>
+<p><a class="lp2-btn lp2-btn--primary" href="guide/basics.html">基本のキを開く →</a></p>
+<p>記法の確認は <a href="guide/notation.html">Quarto Markdown 記法</a> を参照してください。</p>
+</div>
+</section>
+
+<section class="lp2-section">
+<h2>テンプレートライブラリ</h2>
+<p>設定ファイル・コード実行・構造化のテンプレートを、分野別に揃えています。</p>
+<div class="lp2-cards">
+<article class="lp2-card">
+<p class="lp2-card__label"><a href="guide/yaml-templates.html">_QUARTO.YML</a></p>
+<p class="lp2-card__count">15型</p>
+<p>基本構造 / プロジェクト種類 / HTML・PDF・Word・スライド出力</p>
+</article>
+<article class="lp2-card">
+<p class="lp2-card__label"><a href="guide/execution.html">EXECUTION</a></p>
+<p class="lp2-card__count">5型</p>
+<p>計算ドキュメント / パラメータ化レポート / Observable JS / チャンクオプション</p>
+</article>
+<article class="lp2-card">
+<p class="lp2-card__label"><a href="guide/structure.html">STRUCTURE</a></p>
+<p class="lp2-card__count">5型</p>
+<p>相互参照 / マルチフォーマット / Div・Callouts / 文献管理 / Front Matter 上書き</p>
+</article>
+<article class="lp2-card">
+<p class="lp2-card__label"><a href="guide/reference/basics.html">REFERENCE</a></p>
+<p class="lp2-card__count">15節</p>
+<p>基礎・形式・設定キー / book・website・拡張 / 実践例とデバッグ</p>
+</article>
+</div>
+<p>全キーの詳細は <a href="guide/reference/basics.html">詳細解説</a> を参照してください。</p>
+</section>
+
+<section class="lp2-section">
 <h2>このサイトの読み方</h2>
 <p>「基本のキ → テンプレート集 → Notation」の順で読めば、全体像を掴めます。</p>
 <ol>
@@ -135,7 +165,11 @@ $ quarto render
 <li><a href="guide/yaml-templates.html">テンプレート集</a> — 目的に合う <code>_quarto.yml</code> の型を選んで使います</li>
 <li><a href="guide/notation.html">Notation</a> — Quarto Markdown の記法リファレンスを確認します</li>
 </ol>
-<p>サインインフォームのデモは <a href="examples/signin.html">examples/signin</a> に置いています。</p>
+<p>参考として、事例集やデモも置いています。</p>
+<ul>
+<li><a href="guide/yaml-examples.html">YAML 事例集</a> — 実在プロジェクトの設定を題材に、ウェブサイト設定の具体例を紹介します</li>
+<li><a href="examples/signin.html">Sign in フォームのデモ</a> — HTML フォームを Quarto ページに埋め込む例です</li>
+</ul>
 </section>
 
 <footer class="lp2-footer">
