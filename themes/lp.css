@@ -40,7 +40,8 @@ html body:has(#quarto-document-content .hero) #quarto-document-content {
   color: var(--lp2-primary);
   font-weight: 600;
   padding: 0;
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 #quarto-document-content .lp2 p a:hover,

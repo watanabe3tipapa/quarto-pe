@@ -62,7 +62,3 @@ quarto render
 ## ライセンス
 
 MITライセンス — 詳細は [LICENSE](LICENSE) を参照してください。
-
-## 連絡先
-
-GitHub: [https://github.com/watanabe3tipapa/quarto-pe](https://github.com/watanabe3tipapa/quarto-pe)

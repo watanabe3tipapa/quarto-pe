@@ -62,7 +62,3 @@ Read the [reference pages](guide/reference/basics.qmd) for every `_quarto.yml` k
 ## License
 
 MIT License — see the [LICENSE](LICENSE) for details.
-
-## Contact
-
-GitHub: [https://github.com/watanabe3tipapa/quarto-pe](https://github.com/watanabe3tipapa/quarto-pe)

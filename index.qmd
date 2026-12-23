@@ -27,7 +27,7 @@ format:
 <h1>Quarto の設定と記法を、ひとつの備忘録に。</h1>
 
 <p class="lp2-lead">
-quarto-pe は、<strong>Quarto の <code>_quarto.yml</code> 記法</strong>と <strong>Quarto Markdown 構文</strong>に関する個人備忘録プロジェクトです。
+quarto-pe は、<strong>Quarto の <code>_quarto.yml</code> リファレンス</strong>と <strong>Quarto Markdown 記法</strong>に関する個人備忘録プロジェクトです。
 <code>project</code> / <code>format</code> / <code>defaults</code> / <code>book</code> / <code>website</code> / <code>filters</code> / <code>vars</code> など、Quarto プロジェクト設定のチートシート兼リファレンスとして使います。
 </p>
 
@@ -39,7 +39,7 @@ quarto-pe は、<strong>Quarto の <code>_quarto.yml</code> 記法</strong>と <
 <ul class="lp2-proof">
 <li><code>_quarto.yml</code> 網羅的リファレンス</li>
 <li>HTML 出力</li>
-<li>GitHub Actions デプロイ</li>
+<li>GitHub Actions による自動公開</li>
 <li>検索付きナビゲーション</li>
 </ul>
 
@@ -92,7 +92,7 @@ quarto-pe は、<strong>Quarto の <code>_quarto.yml</code> 記法</strong>と <
 <article class="lp2-card">
 <p class="lp2-card__label">EXECUTE</p>
 <h3><a href="guide/execution.html">計算して埋め込む</a></h3>
-<p>コードチャンクで計算し、結果を自動で埋め込む qmd ならではのパターンを紹介します。</p>
+<p>R / Python / Julia のコードチャンクで計算し、結果を自動で埋め込む qmd ならではのパターンを紹介します。</p>
 </article>
 <article class="lp2-card">
 <p class="lp2-card__label">STRUCTURE</p>
@@ -154,7 +154,7 @@ $ quarto render
 <article class="lp2-card">
 <p class="lp2-card__label"><a href="guide/structure.html">STRUCTURE</a></p>
 <p class="lp2-card__count">5型</p>
-<p>相互参照 / マルチフォーマット / Div・Callouts / 文献管理 / Front Matter 上書き</p>
+<p>相互参照 / マルチフォーマット / Div・Callouts / 文献管理 / Front Matter の上書き</p>
 </article>
 <article class="lp2-card">
 <p class="lp2-card__label"><a href="guide/reference/basics.html">REFERENCE</a></p>
@@ -175,14 +175,14 @@ $ quarto render
 </ol>
 <p>参考として、事例集やデモも置いています。</p>
 <ul>
-<li><a href="guide/yaml-examples.html">YAML 事例集</a> — 実在プロジェクトの設定を題材に、ウェブサイト設定の具体例を紹介します</li>
+<li><a href="guide/yaml-examples.html">YAML 事例集</a> — Quartoで構築した実際のサイト（watanabe3tipapa.github.io など）の設定を題材に、ウェブサイト設定の具体例を紹介します</li>
 <li><a href="guide/advanced/docker-sandboxes.html">応用編：Docker SandboxesでQuartoを使う</a> — ホストを汚さず、固定バージョンでレンダリングします</li>
 <li><a href="examples/signin.html">Sign in フォームのデモ</a> — HTML フォームを Quarto ページに埋め込む例です</li>
 </ul>
 </section>
 
 <footer class="lp2-footer">
-<p>quarto-pe v0.0.9 · MIT License · <a href="guide/basics.html">基本のキ</a> · <a href="guide/yaml-templates.html">テンプレート集</a> · <a href="guide/reference/basics.html">詳細解説</a> · <a href="guide/notation.html">Notation</a> · <a href="https://github.com/watanabe3tipapa/quarto-pe">GitHub</a></p>
+<p>quarto-pe v0.0.9 · MIT License（テンプレート・ソースコード）· <a href="guide/basics.html">基本のキ</a> · <a href="guide/yaml-templates.html">テンプレート集</a> · <a href="guide/reference/basics.html">詳細解説</a> · <a href="guide/notation.html">Notation</a> · <a href="https://github.com/watanabe3tipapa/quarto-pe">GitHub</a></p>
 </footer>
 
 </main>

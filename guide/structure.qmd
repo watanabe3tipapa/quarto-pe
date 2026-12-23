@@ -8,7 +8,7 @@ description: "相互参照・マルチフォーマット・Div / Callouts・文�
 
 このページでは、`.qmd` ファイルを **構造化** し、**複数の出力形式に対応** するためのテンプレートを紹介します。
 
-相互参照、Callouts、文献管理、Front Matter 上書きなど、実践的なパターンをまとめています。
+相互参照、Callouts、文献管理、Front Matter の上書きなど、実践的なパターンをまとめています。
 
 ---
 
@@ -296,7 +296,7 @@ link-citations: true
 
 ---
 
-## 5. Front Matter 上書き
+## 5. Front Matter の上書き
 
 `.qmd` ファイル単位で `_quarto.yml` の設定をオーバーライドするパターン集です。
 
