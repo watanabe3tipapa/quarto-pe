@@ -20,8 +20,12 @@ and adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Pull request template
 - GitHub Actions CI/CD for GitHub Pages deployment
 - Custom domain support (CNAME, .nojekyll)
+- Advanced guide page "Docker SandboxesでQuartoを使う" (`guide/advanced/docker-sandboxes.qmd`), verified end-to-end in a real `sbx` sandbox
+- Version badges on the LP (Quarto, Python, and live CI status)
 
 ### Changed
+
+- Deploy GitHub Pages via GitHub Actions (`workflow` build type) instead of the legacy branch/`docs` source; pin Quarto 1.11.10 and bump CI actions to their latest majors
 
 - Move content pages into `guide/` and rename them semantically (`basics`, `yaml-examples`, `yaml-templates`, `execution`, `structure`, `notation`); move the sign-in demo to `examples/`
 - Move build output from `docs/` to `_site/` and stop tracking generated files (HTML output, caches, figures, and local RStudio state)

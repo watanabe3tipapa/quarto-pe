@@ -194,6 +194,19 @@ html body:has(#quarto-document-content .hero) #quarto-document-content {
   font-weight: 700;
 }
 
+#quarto-document-content .lp2-badges {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+
+#quarto-document-content .lp2-badges img {
+  height: 20px;
+  width: auto;
+}
+
 /* ---------- パイプラインストリップ ---------- */
 #quarto-document-content .lp2-pipeline {
   align-items: center;

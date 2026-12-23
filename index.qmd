@@ -55,6 +55,13 @@ quarto-pe は、<strong>Quarto の <code>_quarto.yml</code> 記法</strong>と <
 <span class="lp2-pipe-step">GitHub Pages</span>
 </div>
 
+<!-- バージョンは .github/workflows/static.yml の固定値に合わせます -->
+<p class="lp2-badges" aria-label="依存バージョンとCI状態">
+<img src="https://img.shields.io/badge/Quarto-1.11.10-2780e3?logo=quarto&amp;logoColor=white" alt="Quarto 1.11.10">
+<img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&amp;logoColor=white" alt="Python 3.12">
+<img src="https://github.com/watanabe3tipapa/quarto-pe/actions/workflows/static.yml/badge.svg" alt="Build and Deploy Quarto Site の状態">
+</p>
+
 <section class="lp2-section">
 <h2>なぜ、ひとつの備忘録にまとめるのか</h2>
 <p>Quarto の設定は、キーごとの意味と組み合わせを覚えないと、プロジェクトごとに試行錯誤を繰り返します。実例とテンプレートを一か所に揃えれば、コピーして調整するだけで、すぐプロジェクトを始めます。</p>
@@ -168,6 +175,7 @@ $ quarto render
 <p>参考として、事例集やデモも置いています。</p>
 <ul>
 <li><a href="guide/yaml-examples.html">YAML 事例集</a> — 実在プロジェクトの設定を題材に、ウェブサイト設定の具体例を紹介します</li>
+<li><a href="guide/advanced/docker-sandboxes.html">応用編：Docker SandboxesでQuartoを使う</a> — ホストを汚さず、固定バージョンでレンダリングします</li>
 <li><a href="examples/signin.html">Sign in フォームのデモ</a> — HTML フォームを Quarto ページに埋め込む例です</li>
 </ul>
 </section>

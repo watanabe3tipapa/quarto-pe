@@ -58,6 +58,10 @@ website:
             text: "コード実行と動的コンテンツ"
           - href: guide/structure.qmd
             text: "構造化と多形式連携"
+      - section: "応用編"
+        contents:
+          - href: guide/advanced/docker-sandboxes.qmd
+            text: "Docker SandboxesでQuartoを使う"
   page-footer:
     right: "© watanabe3tipapa · quarto-pe"
 

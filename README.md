@@ -32,6 +32,7 @@
 | `guide/structure.qmd` | 構造化と多形式連携 |
 | `guide/notation.qmd` | Quarto Markdown 記法ガイド |
 | `guide/reference/` | `_quarto.yml` 詳細解説（全3ページ） |
+| `guide/advanced/docker-sandboxes.qmd` | 応用編：Docker SandboxesでQuartoを使う |
 | `examples/signin.qmd` | サインインフォームデモ |
 | `_quarto.yml` | プロジェクトメイン設定 |
 | `themes/site.css` / `themes/lp.css` | サイト共通テーマ / LP専用テーマ（quarto-plus に倣います） |

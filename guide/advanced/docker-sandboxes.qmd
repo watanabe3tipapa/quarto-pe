@@ -1,0 +1,192 @@
+---
+title: "Docker SandboxesでQuartoを使う"
+subtitle: "応用編 — ホストを汚さず、固定バージョンでレンダリングする"
+description: "QuartoをDocker Sandboxesの隔離環境で構築・レンダリングする手順を、実機検証したコマンドとともに紹介します"
+lang: ja
+---
+
+# Docker SandboxesでQuartoを使う
+
+このページでは、Quartoをホストに直接インストールせず、**Docker Sandboxes**の隔離環境（マイクロVM）の中で構築してレンダリングします。手順はこのリポジトリで実際に検証したものだけを載せます。
+
+## Docker Sandboxesとは
+
+Docker Sandboxesは、AIエージェントやシェルをマイクロVMの中で実行する仕組みです。`sbx` CLIで作成・操作します。
+
+各サンドボックスは独自のファイルシステム・ネットワーク・Dockerデーモンを持ちます。そのため、パッケージのインストールや設定の変更はホストに影響を与えず、サンドボックスを削除すれば環境ごと破棄します。
+
+| 観点 | ローカル直接実行 | Docker Sandboxes | GitHub Actions（CI） |
+|------|------------------|------------------|----------------------|
+| ホストへの影響 | インストールがホストに残る | 隔離され、削除で破棄する | 隔離される |
+| 再現性 | ホストの状態に依存する | テンプレートで固定する | ワークフローで固定する |
+| 起動の重さ | 軽い | VM起動とイメージ取得が重い | 実行環境の準備が重い |
+| 向き | 日常の執筆と確認 | 新環境の試行、エージェント作業の隔離 | 配布前の自動ビルドと公開 |
+
+## 前提
+
+- `sbx` CLIをインストールし、`sbx login` でDockerにサインインします
+- 対応環境は macOS Sonoma 以降の Apple silicon、Windows 11、Ubuntu 24.04 以降（KVM有効）です
+- ローカルサンドボックスの利用自体は無料です
+
+作成前に、バージョンと既存のサンドボックスを確認します。
+
+```bash
+sbx version
+sbx ls
+```
+
+## サンドボックスを作成する
+
+プロジェクトのディレクトリで、シェル用サンドボックスを作成します。パスを省略すると現在のディレクトリをマウントします。
+
+```bash
+sbx create --name quarto-pe shell .
+```
+
+マウントしたディレクトリは、ホストとサンドボックスで同じ絶対パスとして読み書きできます。そのため、サンドボックス内での編集やレンダリング出力は、ホスト側の作業ツリーにそのまま反映されます。
+
+作成したサンドボックスには `sbx exec` でコマンドを実行します。`exec` は既定でプライマリワークスペースを作業ディレクトリとし、停止中のサンドボックスは自動で起動します。
+
+```bash
+# シェルを開く
+sbx exec -it quarto-pe bash
+
+# rootでコマンドを実行する
+sbx exec -u root quarto-pe apt-get update
+```
+
+::: {.callout-warning}
+## マウント範囲に注意してください
+
+マウントしたディレクトリは、隠しファイル（`.env` など）も含めてエージェントが読み書きできます。共有してよいプロジェクトのディレクトリだけをマウントしてください。エージェントの変更をホストに反映せずに試したい場合は、cloneモードを使います。
+
+```bash
+# プライベートなクローン上で作業する（ホスト側には反映しない）
+sbx create --name quarto-pe --clone shell .
+```
+:::
+
+## ネットワークポリシーを許可する
+
+サンドボックスのネットワークは既定で「許可リスト以外は拒否」です。このままではDebianのaptリポジトリに接続できず、`apt-get update` が `403 Forbidden` と「not signed」で失敗します。
+
+この場合は、対象サンドボックスにだけDebianリポジトリへの許可を追加します。
+
+```bash
+sbx policy allow network --sandbox quarto-pe deb.debian.org,security.debian.org
+```
+
+許可した規則は `sbx policy ls quarto-pe` で確認し、不要になれば `sbx policy rm network --id <RULE_ID>` で削除します（サンドボックス単位の規則には `--sandbox quarto-pe` を付けます）。
+
+## Quarto環境を構築する
+
+### Quartoを固定バージョンで入れる
+
+GitHubリリースの `.deb` を、実行環境のアーキテクチャに合わせてインストールします。ここではCIと同じ Quarto 1.11.10 を固定します。
+
+```bash
+sbx exec -u root quarto-pe bash -c '
+  apt-get update &&
+  apt-get install -y curl ca-certificates &&
+  curl -fsSL -o /tmp/quarto.deb \
+    https://github.com/quarto-dev/quarto-cli/releases/download/v1.11.10/quarto-1.11.10-linux-$(dpkg --print-architecture).deb &&
+  dpkg -i /tmp/quarto.deb &&
+  quarto --version
+'
+```
+
+### RとPythonを入れる
+
+コードチャンクを実行する場合は、RとPythonの依存パッケージも入れます。Debian trixie の例です。
+
+```bash
+sbx exec -u root quarto-pe apt-get install -y --no-install-recommends \
+  r-base-core r-recommended \
+  r-cran-knitr r-cran-rmarkdown r-cran-reticulate \
+  python3-numpy libpython3.13
+```
+
+::: {.callout-note}
+## 実機で踏んだ落とし穴
+
+- `r-recommended` を入れないと、knitr実行時に `there is no package called 'codetools'` で失敗します
+- `libpython3.13` を入れないと、reticulate が `Python shared library not found` で失敗します。パッケージ名のバージョン番号は、環境の Python バージョンに合わせます
+- reticulate には Python の場所を明示します。以後のレンダリングでは `RETICULATE_PYTHON` を渡します
+:::
+
+### 環境をテンプレートとして保存する
+
+構築したサンドボックスはテンプレートとして保存し、次回以降はそのテンプレートから起動します。
+
+```bash
+# 保存する
+sbx template save quarto-pe sbx-quarto:1.11.10
+
+# 保存したテンプレートから新しいサンドボックスを作る
+sbx run --pull never -t sbx-quarto:1.11.10 shell .
+```
+
+## レンダリングとプレビュー
+
+### レンダリングする
+
+```bash
+sbx exec -e RETICULATE_PYTHON=/usr/bin/python3 quarto-pe \
+  bash -c 'quarto render guide/notation.qmd --to html'
+```
+
+マウントしたワークスペースでは絶対パスがホストと一致するため、出力された `_site/` はホスト側でもそのまま使えます。実際に当サイトのページをサンドボックス内でレンダリングし、ホスト側の `_site/` に出力されることを確認しています。
+
+### プレビューをホストで開く
+
+ポートを公開してから、サンドボックス内で静的ファイルサーバーを起動します。
+
+```bash
+# ホスト側: ポートを公開する（ホストの4200番をサンドボックスの4200番へ）
+sbx port publish quarto-pe 4200:4200
+```
+
+```bash
+# サンドボックス内: _site/ を配信する
+sbx exec quarto-pe bash -c \
+  'python3 -m http.server 4200 --bind 0.0.0.0 --directory _site'
+```
+
+その後、ホストのブラウザで `http://127.0.0.1:4200/` を開きます。
+
+::: {.callout-warning}
+## `quarto preview` はループバック専用です
+
+`quarto preview` はサンドボックス内でも `127.0.0.1` にだけバインドするため、ポートを公開してもホストから届きません。上のように `0.0.0.0` にバインドする静的サーバーを使うと、公開したポート経由でホストから開けます。`exec` セッションはデタッチできないため、配信中はセッションを維持し、終了するときは Ctrl-C で止めます。
+:::
+
+## メリットとデメリット
+
+| メリット | デメリット |
+|----------|------------|
+| ホストに何もインストールせず、削除で環境を破棄する | VM起動と初回イメージ取得に時間がかかる |
+| Quarto・R・Pythonのバージョンを固定して再現性を保つ | Linux環境のため、パスや改行などの差異に注意する |
+| AIエージェントに作業させても、影響範囲を隔離する | aptやCRAN等へはネットワーク許可の設定が要る |
+| cloneモードで並行試行し、成果だけを取り込める | プレビューにはポート公開とバインドの工夫が要る |
+
+## 使い分けの指針
+
+- **日常の執筆**: ローカル直接実行で、速く確認します
+- **配布前の検証**: GitHub Actions で自動ビルドし、公開まで通します
+- **新しい環境の試行**: Docker Sandboxes で隔離して試し、うまくいけばテンプレート化します
+
+## クリーンアップ
+
+```bash
+# 停止する（再開するときは sbx exec が自動で起動します）
+sbx stop quarto-pe
+
+# 削除する（インストールした環境は破棄しますが、マウントしたワークスペースのファイルは残ります）
+sbx rm quarto-pe
+```
+
+## 参考
+
+- [Docker Sandboxes 公式ドキュメント（はじめ方）](https://docs.docker.com/ai/sandboxes/get-started)
+- [`sbx exec` リファレンス](https://docs.docker.com/reference/cli/sbx/exec)
+- [Quarto インストール](https://quarto.org/docs/getting-started/installation.html)

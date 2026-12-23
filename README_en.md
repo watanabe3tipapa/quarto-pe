@@ -32,6 +32,7 @@ Use the guides as a cheat sheet for Quarto project configuration — covering `p
 | `guide/structure.qmd` | Structure and multi-format workflows |
 | `guide/notation.qmd` | Quarto Markdown notation guide |
 | `guide/reference/` | Detailed `_quarto.yml` reference (3 pages) |
+| `guide/advanced/docker-sandboxes.qmd` | Advanced: Using Quarto in Docker Sandboxes |
 | `examples/signin.qmd` | Sign-in form demo |
 | `_quarto.yml` | Main project configuration |
 | `themes/site.css` / `themes/lp.css` | Site-wide theme / LP-only theme (following quarto-plus) |
