@@ -22,7 +22,7 @@ and adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Pull request template
 - GitHub Actions CI/CD for GitHub Pages deployment
 - Custom domain support (CNAME, .nojekyll)
-- Advanced guide page "Docker SandboxesでQuartoを使う" (`guide/advanced/docker-sandboxes.qmd`), verified end-to-end in a real `sbx` sandbox
+- Advanced guide pages "Docker SandboxesでQuartoを使う" (`guide/advanced/docker-sandboxes.qmd`) and "Montyで安全にPythonを動かす" (`guide/advanced/monty.qmd`), verified end-to-end in real `sbx` sandboxes
 - Version badges on the LP (Quarto, Python, and live CI status)
 
 ### Changed

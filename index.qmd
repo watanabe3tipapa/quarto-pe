@@ -177,6 +177,7 @@ $ quarto render
 <ul>
 <li><a href="guide/yaml-examples.html">YAML 事例集</a> — Quartoで構築した実際のサイト（watanabe3tipapa.github.io など）の設定を題材に、ウェブサイト設定の具体例を紹介します</li>
 <li><a href="guide/advanced/docker-sandboxes.html">応用編：Docker SandboxesでQuartoを使う</a> — ホストを汚さず、固定バージョンでレンダリングします</li>
+<li><a href="guide/advanced/monty.html">応用編：Montyで安全にPythonを動かす</a> — AIが書いたPythonを高速かつ隔離して実行します</li>
 <li><a href="examples/signin.html">Sign in フォームのデモ</a> — HTML フォームを Quarto ページに埋め込む例です</li>
 </ul>
 </section>

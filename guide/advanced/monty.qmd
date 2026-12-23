@@ -1,0 +1,184 @@
+---
+title: "Montyで安全にPythonを動かす"
+subtitle: "応用編 — AIが書いたコードを、高速かつ隔離して実行する"
+description: "Pydantic MontyでPythonスニペットを安全に実行し、QuartoのPythonチャンクと組み合わせる手順を実測付きで紹介します"
+lang: ja
+---
+
+# Montyで安全にPythonを動かす
+
+このページでは、[Pydantic Monty](https://github.com/pydantic/monty) を使って、AIや自分が書いたPythonスニペットを隔離環境で実行する方法を紹介します。手順と出力は、ローカル環境とDocker Sandboxesの両方で実際に検証したものです。
+
+## Montyとは
+
+Montyは、Rustで書かれたPythonサンドボックスです。大きく分けて次の特徴があります。
+
+- **高速な起動**: プール済みワーカーからの確保は1ms未満で、公式の計測ではコンテナ型サンドボックス（約1500ms）より大幅に高速です
+- **小さな接続面**: サンドボックス内にはファイルシステム・環境変数・ネットワークが存在しません。ホストとは、入力値（`inputs`）とホスト関数（`external_lookup`）経由でのみ接続します
+- **ワーカープロセスで実行**: インタプリタは別プロセスで動くため、異常なコードでワーカーが落ちても、呼び出し元のプロセスは影響を受けません
+- **リミットと再現性**: メモリや実行時間の上限を設定でき、時刻と乱数のシードを固定して再現実行もできます
+
+| 観点 | 通常のPython実行 | Docker Sandboxes | Monty |
+|------|------------------|------------------|-------|
+| 隔離の単位 | プロセス（隔離なし） | マイクロVM（OSレベル） | インタプリタ（コードレベル） |
+| 起動 | 即時 | VM起動＋イメージ取得 | プールから1ms未満 |
+| ファイル・ネットワーク | 自由にアクセスできる | サンドボックス内のみ | なし（ホスト関数経由のみ） |
+| 向いている用途 | 信頼できる自分のコード | エージェント作業全般の隔離 | AI生成スニペットの安全な実行 |
+
+## インストールする
+
+```bash
+pip install pydantic-monty==1.7.0
+```
+
+Python 3.11以上が必要です（`uv add pydantic-monty` でも入ります）。約4.5MBのダウンロードで、デーモンやAPIキーは不要です。実体はクライアントライブラリと `monty` バイナリのメタパッケージで、ワーカーはこのバイナリをサブプロセスとして起動します。
+
+信頼できないコードを扱う場合は、実行時に使うバイナリを `Monty(binary_path=...)` で明示的に固定します。省略すると `MONTY_BIN` 環境変数、環境のスクリプトディレクトリ、`PATH` の順に解決します。
+
+## 最初の実行
+
+`Monty()` でプールを起動し、`checkout()` でセッションを借ります。`feed_run` にコードと入力を渡すと、末尾の式の値が戻ります。
+
+```python
+from pydantic_monty import Monty
+
+with Monty() as pool:
+    with pool.checkout() as session:
+        result = session.feed_run(
+            'double(x) + y',
+            inputs={'x': 5, 'y': 1},
+            external_lookup={'double': lambda v: v * 2},
+        )
+        print(result)
+        #> 11
+```
+
+`x` と `y` は実行前に値がバインドされ、`double` はコードが名前を読んだ時点でホストから解決されます。サンドボックス側は戻り値しか受け取りません。
+
+セッション内の状態は保持されます。たとえば `x = 40` のあとに `x + 2` を実行すると `42` が戻ります。セッションを閉じると状態は破棄されます。
+
+出力を受け取る場合は `print_callback` で捕捉します。
+
+```python
+from pydantic_monty import CollectString, Monty
+
+with Monty() as pool:
+    with pool.checkout() as session:
+        collector = CollectString()
+        session.feed_run("print('from the sandbox')", print_callback=collector)
+        print(repr(collector.output))
+        #> 'from the sandbox\n'
+```
+
+## Quartoと組み合わせる
+
+MontyはQuartoのカーネルではありません。代わりに、QuartoのPythonチャンクの中からライブラリとして呼び出します。チャンク自体は通常どおりQuartoのPython実行環境（Jupyterカーネル、またはknitr経由のreticulate）で動き、その中でMontyがスニペットを隔離実行します。
+
+```python
+from pydantic_monty import Monty
+
+code = """
+values = readings()
+average = sum(values) / len(values)
+peak = max(values)
+{'average': average, 'peak': peak}
+"""
+
+
+def readings():
+    return [1.0, 2.0, 3.0, 4.0]
+
+
+with Monty() as pool:
+    with pool.checkout() as session:
+        result = session.feed_run(code, external_lookup={'readings': readings})
+print(result)
+# {'average': 2.5, 'peak': 4.0}
+```
+
+データの取得はホスト側の関数（ここでは `readings()`）が担当し、サンドボックスには戻り値だけが渡ります。計算は純粋なPythonで書く形になります。
+
+この例はDocker Sandboxesの中でも実際にレンダリングして確認しています。環境の作り方は [Docker SandboxesでQuartoを使う](docker-sandboxes.qmd) を参照してください。
+
+## リミットと再現性
+
+`checkout()` に `limits` を渡すと、メモリ使用量と実行時間の上限を設定します。
+
+```python
+from pydantic_monty import Monty, MontyRuntimeError
+
+code = """
+try:
+    open('/etc/passwd')
+except PermissionError as e:
+    denied = str(e)
+denied
+"""
+
+with Monty() as pool:
+    with pool.checkout(
+        limits={'max_memory': 10_000_000, 'max_feed_duration_secs': 1.0}
+    ) as session:
+        print(session.feed_run(code))
+        #> Permission denied: '/etc/passwd'
+        try:
+            session.feed_run("'x' * 10**12")
+        except MontyRuntimeError as exc:
+            print(exc.display(format='type-msg').split(':')[0])
+            #> MemoryError
+```
+
+ファイルを開こうとしても、マウントが存在しないため `PermissionError` になります。予測できるサイズの割り当ては、確保前に拒否されます。
+
+時刻と乱数を固定すると、再現可能な出力を得られます。
+
+```python
+from datetime import datetime
+
+from pydantic_monty import Monty
+
+code = """
+import random, time
+from datetime import datetime
+time.sleep(3600)
+f'{datetime.now():%Y-%m-%d %H:%M} {random.random():.4f}'
+"""
+
+with Monty() as pool:
+    with pool.checkout(
+        os_policy={
+            'datetime': datetime(2026, 1, 1, 9, 30),
+            'sleep': 'zero',
+            'random_start': {'seed': 42},
+        }
+    ) as session:
+        print(session.feed_run(code))
+        #> 2026-01-01 09:30 0.6394
+```
+
+リミットに触れたセッションはヒープの信頼性が下がるため、再利用せず破棄します。
+
+## できないこと・注意点
+
+- **numpy等の外部ライブラリはサンドボックス内にありません**。`import numpy` は `ModuleNotFoundError` になります。必要なデータはホスト関数で渡し、計算は純粋なPythonで書きます
+- **ファイルとネットワークには直接アクセスできません**。読み書きや外部取得が必要な場合は、ホスト関数（`external_lookup`）として実装します
+- **渡せる値には型の制限があります**。基本型・コレクション・日時型などはそのまま渡せますが、任意のクラスインスタンスはラップが必要で、変換できない値は `MontyConversionError` になります
+- **実装しているPythonの部分集合には差分があります**。ビルトインや言語機能ごとの対応範囲は公式の制限ドキュメントで確認します
+
+## Docker Sandboxesとの使い分け
+
+| 観点 | Docker Sandboxes | Monty |
+|------|------------------|-------|
+| 隔離する対象 | OS・プロセス全体 | 実行するPythonコード |
+| 起動コスト | VM起動＋イメージ取得 | プールから1ms未満 |
+| ファイル・ネットワーク | サンドボックス内に閉じる | 持たない（ホスト関数経由のみ） |
+| 向いている用途 | エージェント作業、ビルド環境の試行 | AI生成スニペットの安全な実行と結果取得 |
+
+両者を重ねる二層構成もできます。Docker Sandboxesの中でQuartoをレンダリングし、そのPythonチャンクの中でMontyにスニペットを隔離実行します。外側が環境を隔離し、内側がコードを隔離します。
+
+## 参考
+
+- [Pydantic Monty リポジトリ](https://github.com/pydantic/monty)
+- [Monty クイックスタート（Python）](https://pydantic.dev/docs/monty/quickstart/python/)
+- [Monty の制限ドキュメント](https://pydantic.dev/docs/monty/limitations/)
+- [Docker SandboxesでQuartoを使う](docker-sandboxes.qmd)

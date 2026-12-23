@@ -62,6 +62,8 @@ website:
         contents:
           - href: guide/advanced/docker-sandboxes.qmd
             text: "Docker SandboxesでQuartoを使う"
+          - href: guide/advanced/monty.qmd
+            text: "Montyで安全にPythonを動かす"
   page-footer:
     right: "© watanabe3tipapa · quarto-pe"
 

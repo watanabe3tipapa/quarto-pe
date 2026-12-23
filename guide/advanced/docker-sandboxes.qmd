@@ -174,6 +174,7 @@ sbx exec quarto-pe bash -c \
 - **日常の執筆**: ローカル直接実行で、速く確認します
 - **配布前の検証**: GitHub Actions で自動ビルドし、公開まで通します
 - **新しい環境の試行**: Docker Sandboxes で隔離して試し、うまくいけばテンプレート化します
+- **AI生成スニペットの安全な実行**: Montyでコードだけを隔離して実行します（[Montyで安全にPythonを動かす](monty.qmd) を参照してください）
 
 ## クリーンアップ
 
@@ -187,6 +188,7 @@ sbx rm quarto-pe
 
 ## 参考
 
+- [Montyで安全にPythonを動かす](monty.qmd)
 - [Docker Sandboxes 公式ドキュメント（はじめ方）](https://docs.docker.com/ai/sandboxes/get-started)
 - [`sbx exec` リファレンス](https://docs.docker.com/reference/cli/sbx/exec)
 - [Quarto インストール](https://quarto.org/docs/getting-started/installation.html)
