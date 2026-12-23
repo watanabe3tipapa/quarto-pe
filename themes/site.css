@@ -123,24 +123,11 @@ body {
   padding: 0 clamp(16px, 3vw, 28px);
 }
 
-/* ==== 目次（TOC）と本文の間隔 ====
-   floating サイドバー時の既定グリッドでは目次カラムが
-   minmax(50px, 150px) と狭く、本文トラックも広いため、
-   目次が本文に食い込んで見える。992px以上（目次が表示される幅）で
-   floating 用テンプレートを維持したまま、本文を少し狭め、
-   目次カラムを 150px〜220px に広げる。LP（hero を持つページ）は対象外。 */
-@media (min-width: 992px) {
-  body.floating:not(:has(#quarto-document-content .hero)) .page-columns {
-    grid-template-columns:
-      [screen-start] 1.5em [screen-start-inset] 5fr
-      [page-start] minmax(25px, 50px) [page-start-inset] minmax(50px, 150px)
-      [body-start-outset] minmax(25px, 50px) [body-start] 1.5em
-      [body-content-start] minmax(420px, calc(760px - 3em)) [body-content-end]
-      1.5em [body-end] minmax(25px, 50px)
-      [body-end-outset] minmax(150px, 220px) [page-end-inset] minmax(25px, 50px)
-      [page-end] 5fr [screen-end-inset] 1.5em [screen-end];
-  }
-}
+/* ==== 目次（TOC）の配置 ====
+   目次は右マージンではなく左サイドバー側（toc-location: left）に置く。
+   右カラムに置くと本文や margin 配置の要素と重なりやすいため、
+   左サイドバーに統合して重なりをなくす。グリッドは Quarto 既定
+   （toc-left テンプレート）に従い、このサイトでは上書きしない。 */
 
 /* 目次は sticky で本文の上に重なるため、不透明な背景で分離する */
 #TOC {

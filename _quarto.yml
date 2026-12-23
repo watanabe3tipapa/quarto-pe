@@ -70,6 +70,7 @@ format:
     css: themes/site.css
     include-in-header: themes/lp-head.html
     toc: true
+    toc-location: left
     number-sections: true
     highlight-style: github
     code-fold: true
