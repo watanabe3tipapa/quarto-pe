@@ -73,7 +73,7 @@ format:
     include-in-header: themes/lp-head.html
     toc: true
     toc-location: left
-    number-sections: true
+    number-sections: false
     highlight-style: github
     code-fold: true
     code-tools: true

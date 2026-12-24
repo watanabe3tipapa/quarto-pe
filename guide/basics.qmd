@@ -4,8 +4,6 @@ subtitle: "このサイトの設定を例に、YAML の基礎を解説します"
 description: "quarto-pe で使う初期設定を読み解き、Quarto プロジェクトの書き方を習得します"
 ---
 
-# 基本のキと初期設定
-
 ::: callout-note
 ## 基本のキ
 :::

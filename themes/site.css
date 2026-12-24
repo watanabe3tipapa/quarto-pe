@@ -237,6 +237,12 @@ body {
   font-weight: 700;
 }
 
+/* 幅の広い表・セル出力が本文カラムや目次側へはみ出さないようにする */
+#quarto-document-content .table-responsive,
+#quarto-document-content .cell-output {
+  max-width: 100%;
+}
+
 /* ==== 引用 / 画像 / 区切り ==== */
 #quarto-document-content blockquote {
   background: var(--muted);

@@ -5,7 +5,6 @@ description: "book と website の専用設定、フィルタと拡張機能、�
 lang: ja
 ---
 
-# _quarto.yml 詳細解説：book・website・拡張
 
 ## 7. 書籍（book）プロジェクトの専用設定
 

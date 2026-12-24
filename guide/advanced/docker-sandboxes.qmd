@@ -5,7 +5,6 @@ description: "QuartoをDocker Sandboxesの隔離環境で構築・レンダリ�
 lang: ja
 ---
 
-# Docker SandboxesでQuartoを使う
 
 このページでは、Quartoをホストに直接インストールせず、**Docker Sandboxes**の隔離環境（マイクロVM）の中で構築してレンダリングします。手順はこのリポジトリで実際に検証したものだけを載せます。
 

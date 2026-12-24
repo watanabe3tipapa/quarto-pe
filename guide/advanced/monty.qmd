@@ -5,7 +5,6 @@ description: "Pydantic MontyでPythonスニペットを安全に実行し、Quar
 lang: ja
 ---
 
-# Montyで安全にPythonを動かす
 
 このページでは、[Pydantic Monty](https://github.com/pydantic/monty) を使って、AIや自分が書いたPythonスニペットを隔離環境で実行する方法を紹介します。手順と出力は、ローカル環境とDocker Sandboxesの両方で実際に検証したものです。
 

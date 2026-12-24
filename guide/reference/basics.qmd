@@ -5,7 +5,6 @@ description: "_quarto.yml の基礎構造と主要キーを、具体例ととも
 lang: ja
 ---
 
-# _quarto.yml 詳細解説：基礎・形式・設定キー
 
 ![Check](../../assets/images/quarto_check.jpg)
 

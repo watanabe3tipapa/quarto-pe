@@ -4,7 +4,6 @@ subtitle: "HTML フォームを Quarto ページに置く例"
 description: "サインインフォームの HTML を Quarto ページに埋め込むデモです"
 ---
 
-# Sign in
 
 このウェブサイトは quarto を使用して作成しています
 

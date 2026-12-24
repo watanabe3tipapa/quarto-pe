@@ -4,7 +4,6 @@ subtitle: "実際のプロジェクトの設定から、書き方の型を学び
 description: "Quartoで構築した実際のサイト（watanabe3tipapa.github.io など）の _quarto.yml を題材に、ウェブサイト設定の具体例を紹介します"
 ---
 
-# YAML 事例集
 
 YAMLの事例（watanabe3tipapa.github.io）
 
