@@ -7,6 +7,20 @@ and adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Monty guide for safe Python execution
+
+### Changed
+
+- Unify page titles, headings, and metadata across the site
+- Move the table of contents to the left sidebar
+- Remove README contact sections and apply LP review fixes
+
+### Fixed
+
+- Stop the TOC column overlapping the body
+
 ## [0.0.9] - 2026-12-23
 
 ### Added
