@@ -4,7 +4,7 @@
 [![Last commit](https://img.shields.io/github/last-commit/watanabe3tipapa/quarto-pe/main.svg)](https://github.com/watanabe3tipapa/quarto-pe/commits/main)
 [![Maintenance](https://img.shields.io/badge/Maintenance-Active-brightgreen.svg)](https://github.com/watanabe3tipapa/quarto-pe)
 [![Changelog](https://img.shields.io/badge/Changelog-Keep%20a%20Changelog-green.svg)](CHANGELOG.md)
-[![Version](https://img.shields.io/badge/version-v0.0.9-212529)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v0.0.10-212529)](CHANGELOG.md)
 [![Quarto](https://img.shields.io/badge/Quarto-1.11.10-2780e3?logo=quarto&logoColor=white)](https://quarto.org)
 [![Build and Deploy Quarto Site](https://github.com/watanabe3tipapa/quarto-pe/actions/workflows/static.yml/badge.svg)](https://github.com/watanabe3tipapa/quarto-pe/actions/workflows/static.yml)
 

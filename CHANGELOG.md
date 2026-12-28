@@ -7,6 +7,8 @@ and adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.0.10] - 2026-12-28
+
 ### Added
 
 - Monty guide for safe Python execution
@@ -61,5 +63,6 @@ and adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Fix the broken `quarto_check.jpg` image link and remove the stale `CNAME` resource entry
 - Complete the typo and active-voice pass across the README and guide pages (including the long-vowel spelling of インストーラー)
 
-[Unreleased]: https://github.com/watanabe3tipapa/quarto-pe/compare/v0.0.9...HEAD
+[Unreleased]: https://github.com/watanabe3tipapa/quarto-pe/compare/v0.0.10...HEAD
+[0.0.10]: https://github.com/watanabe3tipapa/quarto-pe/releases/tag/v0.0.10
 [0.0.9]: https://github.com/watanabe3tipapa/quarto-pe/releases/tag/v0.0.9
