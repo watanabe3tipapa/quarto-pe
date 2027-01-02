@@ -8,6 +8,8 @@
 [![Quarto](https://img.shields.io/badge/Quarto-1.11.10-2780e3?logo=quarto&logoColor=white)](https://quarto.org)
 [![Build and Deploy Quarto Site](https://github.com/watanabe3tipapa/quarto-pe/actions/workflows/static.yml/badge.svg)](https://github.com/watanabe3tipapa/quarto-pe/actions/workflows/static.yml)
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/banner-wide-dark.svg"><source media="(max-width: 639px)" srcset="assets/readme/banner-narrow-light.svg"><img alt="quarto-pe — Quarto の設定と記法を、ひとつの備忘録に。" src="assets/readme/banner-wide-light.svg" width="100%"></picture>
+
 [日本語](README.md) | [English](README_en.md)
 
 # quarto-pe
@@ -16,7 +18,9 @@
 
 `project` / `format` / `defaults` / `book` / `website` / `filters` / `vars` など、Quarto プロジェクト設定のチートシート兼リファレンスとして使います。
 
-## 特徴
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/structure-wide-dark.svg"><source media="(max-width: 639px)" srcset="assets/readme/structure-narrow-light.svg"><img alt="サイト構成図" src="assets/readme/structure-wide-light.svg" width="100%"></picture>
+
+<h2><a id="features"></a><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/heading-features-dark.svg"><img alt="特徴" src="assets/readme/heading-features-light.svg" width="100%"></picture></h2>
 
 - **`_quarto.yml` 網羅的リファレンス** — 全キーを実例付きで解説します（[詳細解説](guide/reference/basics.qmd)）
 - **実践的な設定例** — 学術論文、Blog、Reveal.js スライドのテンプレートを用意します
@@ -24,7 +28,7 @@
 - **検索付きナビゲーション** — サイドバーと検索で、目的のページへすぐ移動します
 - **応用編ガイド** — Docker Sandboxesで、ホストを汚さず固定バージョンのままレンダリングする手順を検証付きで解説します（[応用編](guide/advanced/docker-sandboxes.qmd)）
 
-## コンテンツ一覧
+<h2><a id="contents"></a><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/heading-contents-dark.svg"><img alt="コンテンツ一覧" src="assets/readme/heading-contents-light.svg" width="100%"></picture></h2>
 
 | ファイル | 説明 |
 |----------|------|
@@ -45,7 +49,7 @@
 | `assets/images/` | 画像ファイル |
 | `.github/workflows/static.yml` | GitHub Actions ワークフロー（Pages公開） |
 
-## 使い方
+<h2><a id="usage"></a><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/heading-usage-dark.svg"><img alt="使い方" src="assets/readme/heading-usage-light.svg" width="100%"></picture></h2>
 
 事前に Quarto 1.11.10（CIと同じ固定版）をインストールします。コードチャンクを含むページでは R と Python も使います。
 
@@ -61,6 +65,6 @@ quarto render
 
 `_quarto.yml` の全キーは [詳細解説](guide/reference/basics.qmd) で確認します。
 
-## ライセンス
+<h2><a id="license"></a><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/heading-license-dark.svg"><img alt="ライセンス" src="assets/readme/heading-license-light.svg" width="100%"></picture></h2>
 
 MITライセンス — 詳細は [LICENSE](LICENSE) を参照してください。
