@@ -265,18 +265,11 @@ body {
   margin: 36px 0;
 }
 
-/* ==== LP（ヒーローを持つページ）専用：共通ナビとタイトルブロックを隠す ==== */
-html body:has(#quarto-document-content .hero) {
-  padding-top: 0;
-}
-
-html body:has(#quarto-document-content .hero) #quarto-header {
-  display: none;
-}
-
-html body:has(#quarto-document-content .hero) #title-block-header {
-  display: none;
-}
+/* ==== LP（ヒーローを持つページ）専用 ====
+   :has() で検証済みのページ全体に対する条件付きスタイルは+
+   描画を止めることがあるため使わない。LP側は body class
+   （quarto-light のみ等）では判定せず、index.qmd 側で
+   共通ナビを隠す（lp.css で #quarto-header を直接指定）形にする。 */
 
 @media (max-width: 640px) {
   #quarto-document-content {

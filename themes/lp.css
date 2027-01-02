@@ -3,8 +3,10 @@
 
 /* floating サイドバー用グリッドは本文トラックの最小幅が 500px のため、
    幅が狭い画面では本文が横にはみ出す。LP ではトラックを viewport に置く。
-   （1fr だと本文が潰れるため、幅基準の minmax にする） */
-html body:has(#quarto-document-content .hero) .page-layout-article {
+   （1fr だと本文が潰れるため、幅基準の minmax にする）
+   ※ :has() によるページ全体条件は描画を止めることがあるため使わない。
+      lp.css は LP（index.qmd）でのみ読み込まれる前提で直接指定する。 */
+.page-layout-article {
   grid-template-columns:
     [screen-start] 1.5em [screen-start-inset] 5fr
     [page-start page-start-inset body-start-outset body-start body-content-start]
@@ -13,7 +15,17 @@ html body:has(#quarto-document-content .hero) .page-layout-article {
     [screen-end-inset] 1.5em [screen-end];
 }
 
-html body:has(#quarto-document-content .hero) #quarto-document-content {
+/* LPでは共通ナビとタイトルブロックを隠す（lp.cssはLPでのみ読み込む） */
+#quarto-header,
+#title-block-header {
+  display: none;
+}
+
+body {
+  padding-top: 0;
+}
+
+#quarto-document-content {
   max-width: none;
   margin: 0;
   padding: 0;
