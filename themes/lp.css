@@ -6,7 +6,8 @@
    （1fr だと本文が潰れるため、幅基準の minmax にする）
    ※ :has() によるページ全体条件は描画を止めることがあるため使わない。
       lp.css は LP（index.qmd）でのみ読み込まれる前提で直接指定する。 */
-.page-layout-article {
+body.floating.fullcontent .page-columns,
+body.floating .page-columns {
   grid-template-columns:
     [screen-start] 1.5em [screen-start-inset] 5fr
     [page-start page-start-inset body-start-outset body-start body-content-start]
@@ -15,10 +16,14 @@
     [screen-end-inset] 1.5em [screen-end];
 }
 
-/* LPでは共通ナビとタイトルブロックを隠す（lp.cssはLPでのみ読み込む） */
+/* LPでは共通ナビ・サイドバー・タイトルブロックを隠す（lp.cssはLPでのみ読み込む）。
+   サイドバー要素を残すとグリッドの左トラックを占有し、本文が右へ
+   押し出されて左側に無駄な余白ができるため、要素ごと除去する。 */
 #quarto-header,
-#title-block-header {
-  display: none;
+#title-block-header,
+#quarto-sidebar,
+#quarto-sidebar-glass {
+  display: none !important;
 }
 
 body {
