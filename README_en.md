@@ -8,7 +8,7 @@
 [![Quarto](https://img.shields.io/badge/Quarto-1.11.10-2780e3?logo=quarto&logoColor=white)](https://quarto.org)
 [![Build and Deploy Quarto Site](https://github.com/watanabe3tipapa/quarto-pe/actions/workflows/static.yml/badge.svg)](https://github.com/watanabe3tipapa/quarto-pe/actions/workflows/static.yml)
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/banner-wide-dark.svg"><source media="(max-width: 639px)" srcset="assets/readme/banner-narrow-light.svg"><img alt="quarto-pe — a personal reference for Quarto configuration and notation" src="assets/readme/banner-wide-light.svg" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 639px)" srcset="assets/readme/banner-narrow-dark-en.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/banner-wide-dark-en.svg"><source media="(max-width: 639px)" srcset="assets/readme/banner-narrow-light-en.svg"><img alt="quarto-pe — a personal reference for Quarto configuration and notation" src="assets/readme/banner-wide-light-en.svg" width="100%"></picture>
 
 [日本語](README.md) | [English](README_en.md)
 
@@ -18,9 +18,9 @@ This project collects **Quarto `_quarto.yml` notation** and **Quarto Markdown sy
 
 You can use the guides as a cheat sheet for Quarto project configuration: they cover `project`, `format`, `defaults`, `book`, `website`, `filters`, `vars`, and practical examples.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/structure-wide-dark.svg"><source media="(max-width: 639px)" srcset="assets/readme/structure-narrow-light.svg"><img alt="Site structure diagram" src="assets/readme/structure-wide-light.svg" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 639px)" srcset="assets/readme/structure-narrow-dark-en.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/structure-wide-dark-en.svg"><source media="(max-width: 639px)" srcset="assets/readme/structure-narrow-light-en.svg"><img alt="Site structure diagram" src="assets/readme/structure-wide-light-en.svg" width="100%"></picture>
 
-<h2><a id="features"></a><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/heading-features-dark.svg"><img alt="Features" src="assets/readme/heading-features-light.svg" width="100%"></picture></h2>
+<h2><a id="features"></a><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/heading-features-dark-en.svg"><img alt="Features" src="assets/readme/heading-features-light-en.svg" width="100%"></picture></h2>
 
 - **Comprehensive `_quarto.yml` reference** — the guides explain all keys with examples ([reference](guide/reference/basics.qmd))
 - **Practical configuration examples** — you can copy templates for academic papers, blogs, and Reveal.js slides
@@ -28,7 +28,7 @@ You can use the guides as a cheat sheet for Quarto project configuration: they c
 - **Searchable navigation** — the sidebar and search take you to the right page quickly
 - **Advanced guide** — the Docker Sandboxes chapter shows you how to render with pinned versions without touching your host, with every command verified ([advanced](guide/advanced/docker-sandboxes.qmd))
 
-<h2><a id="contents"></a><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/heading-contents-dark.svg"><img alt="Contents" src="assets/readme/heading-contents-light.svg" width="100%"></picture></h2>
+<h2><a id="contents"></a><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/heading-contents-dark-en.svg"><img alt="Contents" src="assets/readme/heading-contents-light-en.svg" width="100%"></picture></h2>
 
 | File | Description |
 |------|-------------|
@@ -49,7 +49,7 @@ You can use the guides as a cheat sheet for Quarto project configuration: they c
 | `assets/images/` | Image assets |
 | `.github/workflows/static.yml` | GitHub Actions workflow (Pages deployment) |
 
-<h2><a id="usage"></a><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/heading-usage-dark.svg"><img alt="Usage" src="assets/readme/heading-usage-light.svg" width="100%"></picture></h2>
+<h2><a id="usage"></a><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/heading-usage-dark-en.svg"><img alt="Usage" src="assets/readme/heading-usage-light-en.svg" width="100%"></picture></h2>
 
 Install Quarto 1.11.10 first (CI pins the same version). Pages with code chunks also use R and Python.
 
@@ -65,6 +65,6 @@ quarto render
 
 Read the [reference pages](guide/reference/basics.qmd) for every `_quarto.yml` key.
 
-<h2><a id="license"></a><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/heading-license-dark.svg"><img alt="License" src="assets/readme/heading-license-light.svg" width="100%"></picture></h2>
+<h2><a id="license"></a><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/heading-license-dark-en.svg"><img alt="License" src="assets/readme/heading-license-light-en.svg" width="100%"></picture></h2>
 
 MIT License — see the [LICENSE](LICENSE) for details.

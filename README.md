@@ -8,7 +8,7 @@
 [![Quarto](https://img.shields.io/badge/Quarto-1.11.10-2780e3?logo=quarto&logoColor=white)](https://quarto.org)
 [![Build and Deploy Quarto Site](https://github.com/watanabe3tipapa/quarto-pe/actions/workflows/static.yml/badge.svg)](https://github.com/watanabe3tipapa/quarto-pe/actions/workflows/static.yml)
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/banner-wide-dark.svg"><source media="(max-width: 639px)" srcset="assets/readme/banner-narrow-light.svg"><img alt="quarto-pe — Quarto の設定と記法を、ひとつの備忘録に。" src="assets/readme/banner-wide-light.svg" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 639px)" srcset="assets/readme/banner-narrow-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/banner-wide-dark.svg"><source media="(max-width: 639px)" srcset="assets/readme/banner-narrow-light.svg"><img alt="quarto-pe — Quarto の設定と記法を、ひとつの備忘録に。" src="assets/readme/banner-wide-light.svg" width="100%"></picture>
 
 [日本語](README.md) | [English](README_en.md)
 
@@ -18,7 +18,7 @@
 
 `project` / `format` / `defaults` / `book` / `website` / `filters` / `vars` など、Quarto プロジェクト設定のチートシート兼リファレンスとして使います。
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/structure-wide-dark.svg"><source media="(max-width: 639px)" srcset="assets/readme/structure-narrow-light.svg"><img alt="サイト構成図" src="assets/readme/structure-wide-light.svg" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 639px)" srcset="assets/readme/structure-narrow-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/structure-wide-dark.svg"><source media="(max-width: 639px)" srcset="assets/readme/structure-narrow-light.svg"><img alt="サイト構成図" src="assets/readme/structure-wide-light.svg" width="100%"></picture>
 
 <h2><a id="features"></a><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/heading-features-dark.svg"><img alt="特徴" src="assets/readme/heading-features-light.svg" width="100%"></picture></h2>
 

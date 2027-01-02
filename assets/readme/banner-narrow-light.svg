@@ -1,8 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" width="480" height="260" role="img" aria-label="quarto-pe">
-<rect width="480" height="260" fill="#ffffff"/>
-<text x="240" y="84" text-anchor="middle" font-size="42" font-weight="700" fill="#212529" letter-spacing="-1">quarto-pe</text>
-<text x="240" y="120" text-anchor="middle" font-size="17" fill="#495057">Quarto の設定と記法を、ひとつの備忘録に。</text>
-<text x="240" y="166" text-anchor="middle" font-size="13" font-family="monospace" fill="#2780e3">_quarto.yml · qmd · HTML · GitHub Pages</text>
-<rect x="-163" y="196" width="150" height="44" rx="9" fill="#212529"/><text x="-88" y="223" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">.qmd を編集</text><path d="M-11 218 H-1" stroke="#8b949e" stroke-width="3"/><polygon points="-1,218 -9,213 -9,223" fill="#8b949e"/><rect x="1" y="196" width="150" height="44" rx="9" fill="#2780e3"/><text x="76" y="223" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">quarto render</text><path d="M153 218 H163" stroke="#8b949e" stroke-width="3"/><polygon points="163,218 155,213 155,223" fill="#8b949e"/><rect x="165" y="196" width="150" height="44" rx="9" fill="#212529"/><text x="240" y="223" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">HTML</text><path d="M317 218 H327" stroke="#8b949e" stroke-width="3"/><polygon points="327,218 319,213 319,223" fill="#8b949e"/><rect x="329" y="196" width="150" height="44" rx="9" fill="#2780e3"/><text x="404" y="223" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">_site/</text><path d="M481 218 H491" stroke="#8b949e" stroke-width="3"/><polygon points="491,218 483,213 483,223" fill="#8b949e"/><rect x="493" y="196" width="150" height="44" rx="9" fill="#198754"/><text x="568" y="223" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">GitHub Pages</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 392" width="480" height="392" role="img" aria-label="quarto-pe">
+<rect width="480" height="392" fill="#ffffff"/>
+<text x="240" y="76" text-anchor="middle" font-size="42" font-weight="700" fill="#212529" letter-spacing="-1">quarto-pe</text>
+<text x="240" y="110" text-anchor="middle" font-size="17" fill="#495057">Quarto の設定と記法を、ひとつの備忘録に。</text>
+<text x="240" y="136" text-anchor="middle" font-size="13" font-family="monospace" fill="#2780e3">_quarto.yml · qmd · HTML · GitHub Pages</text>
+<rect x="140" y="152" width="200" height="34" rx="9" fill="#212529"/><text x="240" y="174" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">.qmd を編集</text>
+<path d="M240 186 V190" stroke="#8b949e" stroke-width="3"/><polygon points="240,198 232,190 248,190" fill="#8b949e"/>
+<rect x="140" y="198" width="200" height="34" rx="9" fill="#2780e3"/><text x="240" y="220" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">quarto render</text>
+<path d="M240 232 V236" stroke="#8b949e" stroke-width="3"/><polygon points="240,244 232,236 248,236" fill="#8b949e"/>
+<rect x="140" y="244" width="200" height="34" rx="9" fill="#212529"/><text x="240" y="266" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">HTML</text>
+<path d="M240 278 V282" stroke="#8b949e" stroke-width="3"/><polygon points="240,290 232,282 248,282" fill="#8b949e"/>
+<rect x="140" y="290" width="200" height="34" rx="9" fill="#2780e3"/><text x="240" y="312" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">_site/</text>
+<path d="M240 324 V328" stroke="#8b949e" stroke-width="3"/><polygon points="240,336 232,328 248,328" fill="#8b949e"/>
+<rect x="140" y="336" width="200" height="34" rx="9" fill="#198754"/><text x="240" y="358" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">GitHub Pages</text>
 </svg>

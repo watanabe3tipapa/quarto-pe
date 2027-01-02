@@ -7,6 +7,15 @@ and adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- English SVG variants (`*-en.svg`) for the README banner, site-structure diagram, and section headings so `README_en.md` no longer shows Japanese artwork
+
+### Fixed
+
+- Fix the narrow README banner clipping its first and last pipeline boxes off-canvas by stacking the pipeline vertically, and terminate the narrow structure diagram with the GitHub Pages box instead of a dangling arrow
+- Wire the narrow-dark banner and structure sources into the `<picture>` elements with a combined dark-and-narrow media query so those files are reachable
+
 ## [0.0.11] - 2027-01-02
 
 ### Added
