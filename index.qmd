@@ -1,34 +1,19 @@
 ---
 title: "quarto-pe"
+subtitle: "Quarto の設定と記法を、ひとつの備忘録に。"
 lang: ja
 format:
   html:
-    toc: false
+    toc: true
+    toc-location: left
     css: [themes/lp.css]
 ---
 
 ```{=html}
-<header class="hero lp2-masthead">
-<div class="lp2-masthead__inner">
-<span class="lp2-brand">quarto-pe</span>
-<nav class="lp2-navlinks" aria-label="主要ナビゲーション">
-<a href="guide/basics.html">ガイド</a>
-<a href="guide/yaml-templates.html">テンプレート</a>
-<a href="guide/reference/basics.html">リファレンス</a>
-<a href="guide/notation.html">Notation</a>
-</nav>
-<span class="lp2-tag">qmd · _quarto.yml · HTML</span>
-</div>
-</header>
-
 <main class="lp2">
-
-<p class="lp2-eyebrow">QUARTO _QUARTO.YML &amp; QMD REFERENCE</p>
 
 <div class="lp2-hero-split">
 <div>
-<h1>Quarto の設定と記法を、ひとつの備忘録に。</h1>
-
 <p class="lp2-lead">
 quarto-pe は、<strong>Quarto の <code>_quarto.yml</code> リファレンス</strong>と <strong>Quarto Markdown 記法</strong>に関する個人備忘録プロジェクトです。
 <code>project</code> / <code>format</code> / <code>defaults</code> / <code>book</code> / <code>website</code> / <code>filters</code> / <code>vars</code> など、Quarto プロジェクト設定のチートシート兼リファレンスとして使います。

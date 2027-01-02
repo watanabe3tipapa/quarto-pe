@@ -1,49 +1,7 @@
-/* LP専用テーマ — Quarto Editor PE のランディングページデザインへ寄せる。
-   サイト共通テーマ（themes/site.css）の上に重ね、LPだけをEditor PE風にする。 */
-
-/* floating サイドバー用グリッドは本文トラックの最小幅が 500px のため、
-   幅が狭い画面では本文が横にはみ出す。LP ではトラックを viewport に置く。
-   （1fr だと本文が潰れるため、幅基準の minmax にする）
-   ※ :has() によるページ全体条件は描画を止めることがあるため使わない。
-      lp.css は LP（index.qmd）でのみ読み込まれる前提で直接指定する。 */
-body.floating.fullcontent .page-columns,
-body.floating .page-columns {
-  grid-template-columns:
-    [screen-start] 1.5em [screen-start-inset] 5fr
-    [page-start page-start-inset body-start-outset body-start body-content-start]
-    minmax(0px, 1080px)
-    [body-content-end body-end body-end-outset page-end-inset page-end] 5fr
-    [screen-end-inset] 1.5em [screen-end];
-}
-
-/* LPでは共通ナビ・サイドバー・タイトルブロックを隠す（lp.cssはLPでのみ読み込む）。
-   サイドバー要素を残すとグリッドの左トラックを占有し、本文が右へ
-   押し出されて左側に無駄な余白ができるため、要素ごと除去する。 */
-#quarto-header,
-#title-block-header,
-#quarto-sidebar,
-#quarto-sidebar-glass {
-  display: none !important;
-}
-
-body {
-  padding-top: 0;
-}
-
-#quarto-document-content {
-  max-width: none;
-  margin: 0;
-  padding: 0;
-  border: none;
-  border-radius: 0;
-  background-color: #ffffff;
-  background-image:
-    repeating-linear-gradient(0deg, rgba(33, 37, 41, 0.045) 0, rgba(33, 37, 41, 0.045) 1px, transparent 1px, transparent 5mm),
-    repeating-linear-gradient(90deg, rgba(33, 37, 41, 0.045) 0, rgba(33, 37, 41, 0.045) 1px, transparent 1px, transparent 5mm);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
-    "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
-  color: #212529;
-}
+/* LP専用テーマ — サイト共通テーマ（themes/site.css）の上に重ね、
+   LPのセクション（カード・図版・ステップ）を整える。
+   ナビバー・サイドバー・タイトルブロック・本文幅は通常ページと共通とし、
+   LP固有の全画面グリッドやナビ非表示は持たない。 */
 
 #quarto-document-content .lp2 {
   --lp2-primary: #2780e3;
@@ -52,9 +10,7 @@ body {
   --lp2-muted: #6c757d;
   --lp2-line: #dee2e6;
   --lp2-soft: #f8f9fa;
-  margin: 0 auto;
-  max-width: 1080px;
-  padding: 0 clamp(16px, 3vw, 32px) 72px;
+  padding-bottom: 72px;
 }
 
 #quarto-document-content .lp2 p,
@@ -80,70 +36,9 @@ body {
   text-decoration: underline;
 }
 
-/* ---------- マストヘッド（ダークバー） ---------- */
-#quarto-document-content .lp2-masthead {
-  background: #212529;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
-  margin: 0 0 clamp(30px, 4vw, 52px);
-  padding: 12px clamp(18px, 3vw, 34px);
-}
-
-#quarto-document-content .lp2-masthead__inner {
-  align-items: center;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px 24px;
-  margin: 0 auto;
-  max-width: 1080px;
-}
-
-#quarto-document-content .lp2-brand {
-  color: #ffffff;
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-
-#quarto-document-content .lp2-navlinks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px;
-  margin-left: auto;
-}
-
-#quarto-document-content .lp2-navlinks a {
-  border-bottom: none;
-  color: rgba(255, 255, 255, 0.78);
-  font-size: 0.88rem;
-  font-weight: 500;
-  padding: 0;
-  text-decoration: none;
-}
-
-#quarto-document-content .lp2-navlinks a:hover {
-  background: none;
-  color: #ffffff;
-  text-decoration: none;
-}
-
-#quarto-document-content .lp2-tag {
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 999px;
-  color: rgba(255, 255, 255, 0.85);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.72rem;
-  padding: 3px 10px;
-}
+/* マストヘッドは共通ナビバーに統一したため、LP固有スタイルは持たない */
 
 /* ---------- ヒーロー ---------- */
-#quarto-document-content .lp2-eyebrow {
-  color: var(--lp2-primary);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  margin: 0 0 14px;
-}
-
 #quarto-document-content .lp2-hero-split {
   align-items: start;
   display: grid;
@@ -176,19 +71,6 @@ body {
   color: var(--lp2-muted);
   font-size: 0.82rem;
   margin-top: 8px;
-}
-
-#quarto-document-content .lp2 h1 {
-  color: var(--lp2-dark);
-  display: block;
-  font-size: clamp(1.85rem, 4.2vw, 2.85rem);
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.22;
-  margin: 0 0 18px;
-  padding: 0;
-  border: none;
-  background: none;
 }
 
 #quarto-document-content .lp2-lead {
@@ -459,15 +341,6 @@ body {
 }
 
 @media (max-width: 640px) {
-  #quarto-document-content .lp2-navlinks {
-    margin-left: 0;
-  }
-
-  #quarto-document-content .lp2 {
-    padding-left: 16px;
-    padding-right: 16px;
-  }
-
   #quarto-document-content .lp2-hero-split {
     grid-template-columns: minmax(0, 1fr);
   }
