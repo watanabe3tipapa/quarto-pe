@@ -24,12 +24,48 @@ format:
 
 <p class="lp2-eyebrow">QUARTO _QUARTO.YML &amp; QMD REFERENCE</p>
 
+<div class="lp2-hero-split">
+<div>
 <h1>Quarto の設定と記法を、ひとつの備忘録に。</h1>
 
 <p class="lp2-lead">
 quarto-pe は、<strong>Quarto の <code>_quarto.yml</code> リファレンス</strong>と <strong>Quarto Markdown 記法</strong>に関する個人備忘録プロジェクトです。
 <code>project</code> / <code>format</code> / <code>defaults</code> / <code>book</code> / <code>website</code> / <code>filters</code> / <code>vars</code> など、Quarto プロジェクト設定のチートシート兼リファレンスとして使います。
 </p>
+</div>
+<svg class="lp2-hero-art" viewBox="0 0 560 380" role="img" aria-label="このサイトの構成図" preserveAspectRatio="xMidYMid meet">
+<rect x="160" y="18" width="240" height="56" rx="10" fill="#2780e3"/>
+<text x="280" y="44" text-anchor="middle" font-size="15" fill="#ffffff" font-weight="700">_quarto.yml</text>
+<text x="280" y="64" text-anchor="middle" font-size="12" fill="#ffffff">設定の中心</text>
+<path d="M280 74 V96" stroke="#6c757d" stroke-width="3" fill="none"/>
+<polygon points="280,104 272,92 288,92" fill="#6c757d"/>
+<rect x="24" y="120" width="152" height="84" rx="10" fill="#ffffff" stroke="#dee2e6"/>
+<rect x="24" y="120" width="152" height="84" rx="10" fill="none" stroke="#2780e3" stroke-width="2"/>
+<text x="100" y="156" text-anchor="middle" font-size="14" fill="#212529" font-weight="700">ガイド</text>
+<text x="100" y="178" text-anchor="middle" font-size="11" fill="#495057">基本設定・記法</text>
+<rect x="204" y="120" width="152" height="84" rx="10" fill="#ffffff" stroke="#dee2e6"/>
+<rect x="384" y="120" width="152" height="84" rx="10" fill="#ffffff" stroke="#dee2e6"/>
+<text x="280" y="156" text-anchor="middle" font-size="14" fill="#212529" font-weight="700">テンプレート</text>
+<text x="280" y="178" text-anchor="middle" font-size="11" fill="#495057">型をコピーして使う</text>
+<text x="460" y="156" text-anchor="middle" font-size="14" fill="#212529" font-weight="700">リファレンス</text>
+<text x="460" y="178" text-anchor="middle" font-size="11" fill="#495057">全キーを引く</text>
+<path d="M280 104 V120 M280 120 H100 M280 120 H460" stroke="#6c757d" stroke-width="3" fill="none"/>
+<path d="M100 204 V226 M280 204 V226 M460 204 V226" stroke="#6c757d" stroke-width="3" fill="none"/>
+<polygon points="100,234 92,222 108,222" fill="#6c757d"/>
+<polygon points="280,234 272,222 288,222" fill="#6c757d"/>
+<polygon points="460,234 452,222 468,222" fill="#6c757d"/>
+<rect x="24" y="242" width="152" height="56" rx="10" fill="#212529"/>
+<text x="100" y="276" text-anchor="middle" font-size="13" fill="#ffffff" font-weight="700">.qmd</text>
+<rect x="204" y="242" width="152" height="56" rx="10" fill="#212529"/>
+<text x="280" y="276" text-anchor="middle" font-size="13" fill="#ffffff" font-weight="700">quarto render</text>
+<rect x="384" y="242" width="152" height="56" rx="10" fill="#212529"/>
+<text x="460" y="276" text-anchor="middle" font-size="13" fill="#ffffff" font-weight="700">HTML</text>
+<path d="M280 298 V318" stroke="#6c757d" stroke-width="3" fill="none"/>
+<polygon points="280,326 272,314 288,314" fill="#6c757d"/>
+<rect x="160" y="332" width="240" height="42" rx="10" fill="#198754"/>
+<text x="280" y="358" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="700">GitHub Pages へ公開</text>
+</svg>
+</div>
 
 <div class="lp2-cta">
 <a class="lp2-btn lp2-btn--primary" href="guide/basics.html">基本のキから読む →</a>
@@ -43,17 +79,31 @@ quarto-pe は、<strong>Quarto の <code>_quarto.yml</code> リファレンス</
 <li>検索付きナビゲーション</li>
 </ul>
 
-<div class="lp2-pipeline" aria-label="パイプライン">
-<span class="lp2-pipe-step">.qmd を編集</span>
-<span class="lp2-pipe-arrow">→</span>
-<span class="lp2-pipe-step">quarto render</span>
-<span class="lp2-pipe-arrow">→</span>
-<span class="lp2-pipe-step">HTML</span>
-<span class="lp2-pipe-arrow">→</span>
-<span class="lp2-pipe-step">_site/</span>
-<span class="lp2-pipe-arrow">→</span>
-<span class="lp2-pipe-step">GitHub Pages</span>
-</div>
+<figure class="lp2-figure">
+<svg viewBox="0 0 920 150" role="img" aria-label="編集から公開までのパイプライン" preserveAspectRatio="xMidYMid meet">
+<defs><marker id="lp2-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6c757d"/></marker></defs>
+<rect x="10" y="47" width="150" height="56" rx="10" fill="#212529"/>
+<text x="85" y="74" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="700">.qmd を編集</text>
+<text x="85" y="92" text-anchor="middle" font-size="11" fill="#ffffff">ガイドと設定</text>
+<path d="M160 75 H188" stroke="#6c757d" stroke-width="3" marker-end="url(#lp2-arr)"/>
+<rect x="196" y="47" width="150" height="56" rx="10" fill="#2780e3"/>
+<text x="271" y="74" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="700">quarto render</text>
+<text x="271" y="92" text-anchor="middle" font-size="11" fill="#ffffff">ビルド</text>
+<path d="M346 75 H374" stroke="#6c757d" stroke-width="3" marker-end="url(#lp2-arr)"/>
+<rect x="382" y="47" width="150" height="56" rx="10" fill="#212529"/>
+<text x="457" y="74" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="700">HTML</text>
+<text x="457" y="92" text-anchor="middle" font-size="11" fill="#ffffff">ページを生成</text>
+<path d="M532 75 H560" stroke="#6c757d" stroke-width="3" marker-end="url(#lp2-arr)"/>
+<rect x="568" y="47" width="150" height="56" rx="10" fill="#2780e3"/>
+<text x="643" y="74" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="700">_site/</text>
+<text x="643" y="92" text-anchor="middle" font-size="11" fill="#ffffff">成果物</text>
+<path d="M718 75 H746" stroke="#6c757d" stroke-width="3" marker-end="url(#lp2-arr)"/>
+<rect x="754" y="47" width="156" height="56" rx="10" fill="#198754"/>
+<text x="832" y="74" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="700">GitHub Pages</text>
+<text x="832" y="92" text-anchor="middle" font-size="11" fill="#ffffff">公開</text>
+</svg>
+<figcaption>編集から公開までを図にしました。各ステップは左から右へ進みます。</figcaption>
+</figure>
 
 <!-- バージョンは .github/workflows/static.yml の固定値に合わせます -->
 <p class="lp2-badges" aria-label="依存バージョンとCI状態">
@@ -126,6 +176,27 @@ quarto-pe は、<strong>Quarto の <code>_quarto.yml</code> リファレンス</
 
 $ quarto render
 # 全ファイルをレンダリング（出力先: ./_site/）</code></pre>
+<figure class="lp2-figure">
+<svg viewBox="0 0 720 150" role="img" aria-label="最短ルートの4ステップ図" preserveAspectRatio="xMidYMid meet">
+<defs><marker id="lp2-arr-steps" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6c757d"/></marker></defs>
+<rect x="10" y="40" width="150" height="70" rx="10" fill="#212529"/>
+<text x="85" y="68" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="700">STEP 1</text>
+<text x="85" y="90" text-anchor="middle" font-size="12" fill="#ffffff">.qmd を編集</text>
+<path d="M160 75 H188" stroke="#6c757d" stroke-width="3" marker-end="url(#lp2-arr-steps)"/>
+<rect x="196" y="40" width="150" height="70" rx="10" fill="#2780e3"/>
+<text x="271" y="68" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="700">STEP 2</text>
+<text x="271" y="90" text-anchor="middle" font-size="12" fill="#ffffff">プレビューする</text>
+<path d="M346 75 H374" stroke="#6c757d" stroke-width="3" marker-end="url(#lp2-arr-steps)"/>
+<rect x="382" y="40" width="150" height="70" rx="10" fill="#212529"/>
+<text x="457" y="68" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="700">STEP 3</text>
+<text x="457" y="90" text-anchor="middle" font-size="12" fill="#ffffff">レンダリングする</text>
+<path d="M532 75 H560" stroke="#6c757d" stroke-width="3" marker-end="url(#lp2-arr-steps)"/>
+<rect x="568" y="40" width="142" height="70" rx="10" fill="#198754"/>
+<text x="639" y="68" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="700">STEP 4</text>
+<text x="639" y="90" text-anchor="middle" font-size="12" fill="#ffffff">公開する</text>
+</svg>
+<figcaption>4ステップの流れを図にしました。</figcaption>
+</figure>
 </section>
 
 <section class="lp2-section">

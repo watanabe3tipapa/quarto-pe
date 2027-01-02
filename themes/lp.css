@@ -1,6 +1,18 @@
 /* LP専用テーマ — Quarto Editor PE のランディングページデザインへ寄せる。
    サイト共通テーマ（themes/site.css）の上に重ね、LPだけをEditor PE風にする。 */
 
+/* floating サイドバー用グリッドは本文トラックの最小幅が 500px のため、
+   幅が狭い画面では本文が横にはみ出す。LP ではトラックを viewport に置く。
+   （1fr だと本文が潰れるため、幅基準の minmax にする） */
+html body:has(#quarto-document-content .hero) .page-layout-article {
+  grid-template-columns:
+    [screen-start] 1.5em [screen-start-inset] 5fr
+    [page-start page-start-inset body-start-outset body-start body-content-start]
+    minmax(0px, 1080px)
+    [body-content-end body-end body-end-outset page-end-inset page-end] 5fr
+    [screen-end-inset] 1.5em [screen-end];
+}
+
 html body:has(#quarto-document-content .hero) #quarto-document-content {
   max-width: none;
   margin: 0;
@@ -113,6 +125,40 @@ html body:has(#quarto-document-content .hero) #quarto-document-content {
   font-weight: 700;
   letter-spacing: 0.12em;
   margin: 0 0 14px;
+}
+
+#quarto-document-content .lp2-hero-split {
+  align-items: start;
+  display: grid;
+  gap: clamp(20px, 4vw, 44px);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  margin-bottom: 22px;
+}
+
+#quarto-document-content .lp2-hero-art {
+  height: auto;
+  max-width: 100%;
+  width: 100%;
+}
+
+#quarto-document-content .lp2-figure {
+  margin: 22px 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+#quarto-document-content .lp2-figure svg {
+  display: block;
+  height: auto;
+  max-width: 100%;
+  min-width: 320px;
+  width: 100%;
+}
+
+#quarto-document-content .lp2-figure figcaption {
+  color: var(--lp2-muted);
+  font-size: 0.82rem;
+  margin-top: 8px;
 }
 
 #quarto-document-content .lp2 h1 {
@@ -398,5 +444,24 @@ html body:has(#quarto-document-content .hero) #quarto-document-content {
 @media (max-width: 640px) {
   #quarto-document-content .lp2-navlinks {
     margin-left: 0;
+  }
+
+  #quarto-document-content .lp2 {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  #quarto-document-content .lp2-hero-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #quarto-document-content .lp2-pipeline {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 4px;
+  }
+
+  #quarto-document-content .lp2-pipe-step {
+    white-space: nowrap;
   }
 }
