@@ -7,6 +7,19 @@ and adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.0.11] - 2027-01-02
+
+### Added
+
+- SVG illustrations on the LP (site-structure hero art, edit-to-publish pipeline diagram, and four-step route diagram)
+- Advanced handbook page "q2コマンド・ハンドブック" (`guide/advanced/q2-commands.qmd`), measured against `q2 2.0.56`
+
+### Fixed
+
+- Stop the LP rendering blank by removing page-wide `:has()` rules that halted painting in this environment
+- Remove the empty left pane on the LP by hiding the sidebar elements and strengthening the LP grid selector over Bootstrap's floating template
+- Fix narrow-screen grid overflow on the LP (500px-minimum body track replaced with a viewport-based track)
+
 ## [0.0.10] - 2026-12-28
 
 ### Added
@@ -64,6 +77,7 @@ and adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Fix the broken `quarto_check.jpg` image link and remove the stale `CNAME` resource entry
 - Complete the typo and active-voice pass across the README and guide pages (including the long-vowel spelling of インストーラー)
 
-[Unreleased]: https://github.com/watanabe3tipapa/quarto-pe/compare/v0.0.10...HEAD
+[Unreleased]: https://github.com/watanabe3tipapa/quarto-pe/compare/v0.0.11...HEAD
+[0.0.11]: https://github.com/watanabe3tipapa/quarto-pe/releases/tag/v0.0.11
 [0.0.10]: https://github.com/watanabe3tipapa/quarto-pe/releases/tag/v0.0.10
 [0.0.9]: https://github.com/watanabe3tipapa/quarto-pe/releases/tag/v0.0.9
