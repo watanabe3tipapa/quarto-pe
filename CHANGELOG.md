@@ -39,6 +39,7 @@ and adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - GitHub Actions CI/CD for GitHub Pages deployment
 - Custom domain support (CNAME, .nojekyll)
 - Advanced guide pages "Docker SandboxesでQuartoを使う" (`guide/advanced/docker-sandboxes.qmd`) and "Montyで安全にPythonを動かす" (`guide/advanced/monty.qmd`), verified end-to-end in real `sbx` sandboxes
+- Advanced handbook page "q2コマンド・ハンドブック" (`guide/advanced/q2-commands.qmd`), measured against `q2 2.0.56`
 - Version badges on the LP (Quarto, Python, and live CI status)
 
 ### Changed

@@ -1,5 +1,5 @@
 ---
-title: "_quarto.yml 詳細解説：実践例とデバッグ"
+title: "`_quarto.yml` 詳細解説：実践例とデバッグ"
 subtitle: "論文・Blog・スライドの実践例と、設定の検証手順"
 description: "実践的な設定例と設定のデバッグ・検証手順を、ベストプラクティスとともに紹介します"
 lang: ja

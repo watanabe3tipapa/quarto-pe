@@ -1,5 +1,5 @@
 ---
-title: "_quarto.yml 詳細解説：book・website・拡張"
+title: "`_quarto.yml` 詳細解説：book・website・拡張"
 subtitle: "book / website 専用設定、フィルタ、変数、環境変数"
 description: "book と website の専用設定、フィルタと拡張機能、変数と条件付き設定を解説します"
 lang: ja

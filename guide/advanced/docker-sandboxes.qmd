@@ -187,6 +187,7 @@ sbx rm quarto-pe
 
 ## 参考
 
+- [q2コマンド・ハンドブック](q2-commands.qmd)
 - [Montyで安全にPythonを動かす](monty.qmd)
 - [Docker Sandboxes 公式ドキュメント（はじめ方）](https://docs.docker.com/ai/sandboxes/get-started)
 - [`sbx exec` リファレンス](https://docs.docker.com/reference/cli/sbx/exec)

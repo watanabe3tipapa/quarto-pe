@@ -1,7 +1,7 @@
 ---
-title: "_quarto.yml 詳細解説：基礎・形式・設定キー"
+title: "`_quarto.yml` 詳細解説：基礎・形式・設定キー"
 subtitle: "プロジェクトの種類・format・project / defaults キー"
-description: "_quarto.yml の基礎構造と主要キーを、具体例とともに解説します"
+description: "`_quarto.yml` の基礎構造と主要キーを、具体例とともに解説します"
 lang: ja
 ---
 

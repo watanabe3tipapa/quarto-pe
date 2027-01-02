@@ -1,0 +1,195 @@
+---
+title: "q2コマンド・ハンドブック"
+subtitle: "Quarto 2系の基本コマンドとQuarto 1との対応"
+description: "Quarto 2（q2）の基本コマンドを実測コマンドとともにまとめ、Quarto 1との対応と互換性の注意点を示します"
+lang: ja
+---
+
+# q2コマンド・ハンドブック
+
+このページでは、Quarto 2系のコマンドラインツール `q2` の基本コマンドをまとめます。コマンドとオプションは、正式版前のプレビュー版 `q2 2.0.56` で実測したものです。正式版2.0で変わる可能性があるため、バージョン表記とあわせて読みます。
+
+## まず押さえる前提
+
+- Quarto 2 は、Quarto 1 と別バイナリの `q2` として提供されます。同じマシンに両方を入れて使い分けます
+- プロジェクトの対象バージョンは `_quarto.yml` の `quarto-required` で宣言します。未宣言だと Q2 は Quarto 1プロジェクトと推定し、警告 `Q-5-53` を出します。`q2 render --strict` ではこの警告も失敗として扱います
+- HTML中心のプロジェクトは移行しやすい一方、ほとんどのプロジェクトで小さな機械的変更が必要と案内されています
+
+## 基本コマンド早見表
+
+| 目的 | Quarto 1 | Quarto 2（`q2`） | 備考 |
+|------|----------|------------------|------|
+| レンダリング | `quarto render` | `q2 render` | `--dry-run` と `--strict` を備えます |
+| ライブプレビュー | `quarto preview` | `q2 preview` | 差分のみ更新し、共同編集UIも備えます |
+| プロジェクト作成 | `quarto create project` | `q2 create project` | テンプレート一覧は `q2 create --list` で確認します |
+| 設定の確認 | `quarto inspect` 相当 | `q2 get-config` | マージ後の設定をJSONで出力します |
+| インストール確認 | `quarto check` | `q2 check` | プレビュー版では未実装です |
+| 依存ツールの状態 | `quarto check` 相当 | `q2 tools` | プレビュー版では未実装です |
+| 公開 | `quarto publish` | `q2 publish gh-pages` など | プロバイダごとにサブコマンドが分かれます |
+| ドキュメント | — | `q2 docs serve` / `q2 docs llms` | オフライン閲覧とAI向けミラーです |
+
+## `q2 render` — レンダリングする
+
+引数なしで現在のプロジェクトをレンダリングします。
+
+```bash
+q2 render
+q2 render index.qmd
+q2 render --to html
+```
+
+主なオプションです。
+
+| オプション | 意味 |
+|------------|------|
+| `-t, --to <FORMAT>` | 出力形式をこの実行だけ上書きします |
+| `-o, --output <FILE>` | 出力先ファイルを指定します（`-` で標準出力） |
+| `--output-dir <DIR>` | 出力先ディレクトリを指定します |
+| `-M, --metadata <KEY:VALUE>` | メタデータをこの実行だけ上書きします（YAMLとして解釈します） |
+| `-P, --execute-param <KEY:VALUE>` | 実行パラメータを渡します |
+| `--no-execute` | コードを実行せず、コード表示のみでレンダリングします |
+| `--use-freezer` | 凍結済み計算の再利用を強制します |
+| `--profile <PROFILE>` | プロジェクトプロファイル（設定ファイル）を有効化します |
+| `--strict` | 警告をエラーとして扱い、終了コードを非ゼロにします（CI向け） |
+| `--dry-run` | 出力せずに解析と検証だけを行います（下記参照） |
+| `--json-errors` | 診断をJSON行で出力します |
+| `--fail-fast` | 最初のエラーで停止します |
+| `--no-render-scripts` | pre-render／post-renderスクリプトをスキップします |
+
+入力はファイル・ディレクトリ・プロジェクトルートのいずれかです。複数ファイルを指定する場合は、同一プロジェクト内に限ります。
+
+## `q2 render --dry-run` — 出力せずに検証する
+
+移行時の最初の一手です。プロジェクトを発見し、形式を解決し、全ファイルを解析してメタデータをマージしたうえで、見つかった問題をすべて報告します。コードは実行せず、pre／postスクリプトも動かず、ファイルも書きません。
+
+```bash
+q2 render --dry-run
+q2 render --dry-run --strict
+```
+
+```text
+Checked 13 files — 5 warnings
+```
+
+コード実行や相互参照で初めて分かる問題は検出しません。あくまで「解析と設定の整合性」の確認です。
+
+当サイトで実際に確認した主な指摘は次のとおりです。
+
+- `_quarto.yml` にバージョン宣言がない（`Q-5-53`）
+- タイトルや説明文中の `_quarto.yml` のアンダースコアが強調として解釈され、閉じ強調が見つからない（`Q-2-5`）。コードスパンで囲むことで解消します
+- 生HTMLがそのまま渡される（`Q-2-9`）。明示する場合は ```` ```{=html} ```` ブロックにします
+
+## `q2 preview` — ライブプレビューする
+
+プロジェクトの変更を監視し、変更ページだけを差分更新します。開いたメニューやスクロール位置、数式描画の状態は保持されます。
+
+```bash
+q2 preview
+q2 preview guide/basics.qmd
+q2 preview --port 4200 --no-browser
+```
+
+コード実行は `preview.engine` キーで制御します。
+
+| 値 | 動作 |
+|----|------|
+| `manual`（既定） | コード変更を検出し、再実行ボタンを表示します |
+| `auto` | コード編集の区切りごとに再実行します |
+| `off` | 実行せず、コードセルを静的ソースとして表示します |
+
+そのほかの主な機能です。
+
+- `--allow-edit`: プレビューUIでの編集を元ファイルへ書き戻します（既定は読み取り専用）
+- `--share`: 暗号化トンネルでセッションを共有し、参加者は閲覧（条件付きで再実行・編集）できます
+- `--ui editor`: 共同編集エディタUIで開きます（書き戻し可否は `--allow-edit` で決まります）
+- `--static`: ライブビューアではなく、静的サーバーとして配信します
+
+## `q2 create` — プロジェクトを作る
+
+```bash
+q2 create project website mysite
+q2 create project blog myblog
+q2 create --list
+```
+
+用意されるテンプレートは `default`、`website`、`blog`、`presentation`、`manuscript`（未実装）、`book` です。作成直後のプロジェクトには `quarto-required: "^2"` が含まれます。
+
+## `q2 get-config` — マージ後の設定を確認する
+
+`_quarto.yml`、ディレクトリの `_metadata.yml`、各文書のfront matterをマージした最終的な設定をJSONで出力します。
+
+```bash
+q2 get-config guide/basics.qmd
+```
+
+当サイトの実測では、`toc`、`toc-location`、`css`、`include-in-header`、`freeze` などがフラットなキーとしてマージされて出力されます。キー単位の指定は次です（ドット区切り、配列は数値インデックス）。
+
+```bash
+q2 get-config guide/basics.qmd toc-location
+q2 get-config guide/basics.qmd format.html.toc --strict
+```
+
+形式ごとの上書きを解決するには `--to` で対象形式を指定します。
+
+## `q2 check` と `q2 tools` — インストール状態を確認する
+
+- `q2 check`: インストールの健全性を確認します
+- `q2 tools`: 依存ツールの状態を表示します
+
+::: {.callout-warning}
+## プレビュー版では未実装です
+
+`q2 2.0.56` では、どちらも `Error: Command not yet implemented` を返します。環境確認は当面、Quarto 1の `quarto check` を併用してください。
+:::
+
+## `q2 publish` — 公開する
+
+```bash
+q2 publish gh-pages
+q2 publish posit-connect
+```
+
+プロバイダごとにサブコマンドとオプションが分かれます（`q2 publish <provider> --help` で確認します）。
+
+## `q2 docs` — ドキュメントを読む
+
+```bash
+q2 docs serve    # ブラウザでオフライン閲覧（別名: q2 docs open）
+q2 docs llms     # AI向けの機械可読ミラー（llms.txt）
+```
+
+`q2 docs llms --list` で全ページ一覧、`q2 docs llms --full` で全文を取得します。
+
+## その他のコマンド
+
+| コマンド | 用途 |
+|----------|------|
+| `q2 serve` | Shinyインタラクティブ文書を配信します |
+| `q2 run <script>` | TypeScript／R／Python／Luaスクリプトを実行します |
+| `q2 convert` | 文書を実行記録付きノートブック（Positron向け）へ変換します。現行は `positron-ipynb` のみ実装です |
+| `q2 use brand` | ブランドファイル（`_brand.yml`）を追加し、設定へ宣言します |
+| `q2 add` / `q2 update` / `q2 remove` / `q2 list` | 拡張の追加・更新・削除・一覧です |
+| `q2 install` / `q2 uninstall` | グローバル依存（TinyTeX等）の導入・削除です |
+| `q2 pandoc` / `q2 typst` | 同梱版のPandoc／Typstを実行します |
+| `q2 mcp` | Quarto HubのMCPサーバーです（Node.js 24以上が必要） |
+| `q2 hub` | リアルタイム共同編集サーバーを起動します |
+
+## Quarto 1との主な違い
+
+- **Markdownの厳格さ**: 閉じていない強調、参照リンク、裸の山かっこなどを、Pandocのように推測せずエラー／警告として報告します。実測では、タイトル中のアンダースコア（`_quarto.yml`）が `Q-2-5` として検出されました
+- **生HTML**: そのまま通過させますが、警告 `Q-2-9` が出ます。明示する場合は ```` ```{=html} ```` ブロックにします
+- **既定テーマ**: 新テーマ `clay` が既定となり、旧既定は `quarto-1-default` として残ります。当サイトのように組み込みテーマ名を使わずカスタムCSSで組む構成では、影響は限定的です
+- **未実装の領域**: ファンシーなHTMLレイアウト（Article Layout）と相互参照のサブフロートは2.0に含まれません
+- **バージョン宣言**: 対象バージョンを `_quarto.yml` の `quarto-required` で宣言します。省略するとQuarto 1プロジェクトと推定されます
+
+## このサイトでの移行メモ（実測）
+
+- `q2 render --dry-run` の現状は「13 files — 5 warnings」です。残りは本文中のインラインHTML（`<code>` など）に対する `Q-2-9` のみで、レンダリング自体を妨げません
+- LP（`index.qmd`）は生HTMLブロックが大きく、Q2では ```` ```{=html} ```` で明示する必要があります。Quarto 1でも同じブロックがそのまま出力されます
+
+## 参考
+
+- [Quarto 2 is nearing an official release!](https://github.com/quarto-dev/q2/discussions/1495)
+- [Quarto 2 ドキュメント（プロジェクトのバージョン宣言）](https://quarto-dev.github.io/q2/guides/projects/quarto-version.html)
+- [Quarto 2 ドキュメント（dry-run）](https://quarto-dev.github.io/q2/guides/projects/dry-run.html)
+- [Docker SandboxesでQuartoを使う](docker-sandboxes.qmd)

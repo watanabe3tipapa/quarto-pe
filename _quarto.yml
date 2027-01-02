@@ -1,5 +1,7 @@
 project:
   type: website
+  # Quarto 2 (q2) への移行メモ: 正式版2.0で `quarto-required: "^2"` を追加する。
+  # 現状はQuarto 1でレンダリングする（guide/advanced/q2-commands.qmd を参照）
   output-dir: _site
   render:
     - index.qmd
@@ -64,6 +66,8 @@ website:
             text: "Docker SandboxesでQuartoを使う"
           - href: guide/advanced/monty.qmd
             text: "Montyで安全にPythonを動かす"
+          - href: guide/advanced/q2-commands.qmd
+            text: "q2コマンド・ハンドブック"
   page-footer:
     right: "© watanabe3tipapa · quarto-pe"
 

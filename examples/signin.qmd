@@ -4,7 +4,7 @@ subtitle: "HTML フォームを Quarto ページに置く例"
 description: "サインインフォームの HTML を Quarto ページに埋め込むデモです"
 ---
 
-
+```{=html}
 このウェブサイトは quarto を使用して作成しています
 
 <form action="YOUR_SIGNIN_ENDPOINT" method="POST">
@@ -24,3 +24,4 @@ description: "サインインフォームの HTML を Quarto ページに埋め�
 > I will update this page as needed.
 
 ------------------------------------------------------------------------
+```

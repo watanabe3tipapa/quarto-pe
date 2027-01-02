@@ -293,5 +293,5 @@ barplot(1:5, col = "tomato", main = "column: margin")
 
 ## 参考
 
-- [_quarto.yml テンプレート集](yaml-templates.html) — プロジェクト設定のテンプレート
+- [`_quarto.yml` テンプレート集](yaml-templates.html) — プロジェクト設定のテンプレート
 - [構造化と多形式連携](structure.html) — 相互参照・文献管理のテンプレート
